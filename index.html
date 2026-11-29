@@ -119,18 +119,6 @@ kbd { background: var(--os-bg); border: 1px solid var(--os-border); border-radiu
 .sec-item { width: 100%; display: block; padding: 9px 16px 9px 50px; min-height: 38px; background: none; border: none; border-left: 3px solid transparent; text-align: left; font-size: 13px; color: var(--os-text-mute); cursor: pointer; transition: all .15s; line-height: 1.5; }
 .sec-item:hover { background: var(--os-accent-soft); color: var(--os-ink); }
 .sec-item.active { background: var(--os-accent-soft-2); color: var(--os-ink); font-weight: 600; border-left-color: var(--os-accent); }
-/* セクションのまとまり（営業管理・ミーティング議事録など）：タップで中のページが開く */
-.grp-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.grp-item .grp-arrow { font-size: 10px; color: var(--os-text-mute); transition: transform .2s; flex-shrink: 0; }
-.grp-item.expanded .grp-arrow { transform: rotate(90deg); }
-.grp-item.has-active { color: var(--os-ink); font-weight: 600; }
-.grp-list { list-style: none; display: none; }
-.grp-list.show { display: block; }
-.grp-list .sec-item { padding-left: 66px; font-size: 12.5px; }
-.os-group-items { grid-column: 1 / -1; display: none; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; padding: 2px 0 6px 24px; border-left: 2px solid var(--os-border); margin-left: 12px; }
-.os-group-items.show { display: grid; }
-.os-card.grp-card .os-card-arrow { transition: transform .2s; }
-.os-card.grp-card.open .os-card-arrow { transform: rotate(90deg); }
 .sidebar-overlay { display: none; position: fixed; inset: var(--os-header-h) 0 0 0; background: rgba(0,0,0,0.45); z-index: 89; }
 
 /* ===== 本文エリア（RP .content） ===== */
@@ -526,909 +514,920 @@ const data = [
   desc: "営業の業務フロー・議事録・営業管理（Kintone／スプレッドシート）・商材・定期業務。",
   sections: [
     {
-      title: "営業業務フロー",
-      group: "業務フロー",
+      title: "業務フロー",
       tasks: [],
       subsections: [
         {
-          title: "1. MTG・議事録化",
-          tasks: [
-            "【主な操作】",
-            "週次定例MTG実施",
-            "Nottaで録音・文字起こし",
-            "Notta AI要約・議事録作成"
+          title: "営業業務フロー",
+          tasks: [],
+          subsections: [
+            {
+              title: "1. MTG・議事録化",
+              tasks: [
+                "【主な操作】",
+                "週次定例MTG実施",
+                "Nottaで録音・文字起こし",
+                "Notta AI要約・議事録作成"
+              ]
+            },
+            {
+              title: "2. AIタスク抽出",
+              tasks: [
+                "【主な操作】",
+                "Claude「税務キーパー週次MTG」プロジェクトへ議事録貼り付け"
+              ]
+            },
+            {
+              title: "3. ToDo登録",
+              tasks: [
+                "【主な操作】",
+                "kintone ToDo作成（中村手動）",
+                "Google Calendarへ自動登録（中村：全員分／各担当者：自分の分のみ）",
+                "TelegramへToDo追加通知"
+              ]
+            },
+            {
+              title: "4. タスク実行",
+              tasks: [
+                "【主な操作】",
+                "担当者が作業",
+                "Telegramへ完了報告",
+                "kintoneでToDo完了（中村手動）"
+              ]
+            },
+            {
+              title: "5. 自動監視",
+              tasks: [
+                "【主な操作】",
+                "Google Calendarから予定自動削除",
+                "TelegramへToDo完了通知",
+                "期限超過はTelegramへ自動通知"
+              ]
+            }
           ]
         },
         {
-          title: "2. AIタスク抽出",
+          title: "新・営業業務フロー",
+          images: ["img/ai-desk-overview.jpg", "img/drm-agent-overview.png"],
           tasks: [
-            "【主な操作】",
-            "Claude「税務キーパー週次MTG」プロジェクトへ議事録貼り付け"
+            "<strong style=\"color:#A21034;\">【このページについて】</strong>kintoneからAIデスクへの移行に合わせた、新しい営業の流れです。いまは骨組みだけで、画面や細かい手順は順次追記します。",
+            "<strong style=\"color:#A21034;\">【切り替えまで】</strong>新規の登録は当面これまでどおり『営業 ＞ 営業管理 ＞ 営業管理（Kintone）』の手順で行ってください（kintoneの内容は毎朝5時にAIデスクへ取り込まれます）。",
+            "<strong style=\"color:#A21034;\">【全体の流れ】</strong>MTG・議事録 → タスク化 → 台帳（リード・顧客・案件）→ 顧問先とのやりとり → 契約・請求 → 担当者・報酬",
+            "<strong style=\"color:#A21034;\">【全体図】</strong>下の① AIデスク（トーク・台帳・タスク・議事録）と ② AI秘書＝DRM AGENT（LINEグループでの会話）の2枚です。クリックで拡大できます。"
+          ],
+          subsections: [
+            {
+              title: "1. AIデスクとは（全体像）",
+              tasks: [
+                "【概要】",
+                "顧問先とのトーク・台帳・タスク・議事録を1か所で管理する社内アプリ（ARUKAS-LINE開発）",
+                "顧問先（お客様）：自分の会社のトークだけ見られる",
+                "事務所の職員：担当のトーク・台帳を扱う",
+                "kintoneは移行元。いずれ廃止し、AIデスクに一本化する",
+                "【画面の見方】",
+                "左のメニュー：トーク／タスク／顧客台帳／会議／設定",
+                "トーク一覧：顧問先ごとのトークと、自分専用のAIトーク「AIデスク（自分の名前）」が並ぶ",
+                "自分専用のAIトークは事務所の人にだけ表示され、お客様には見えない。下の入力欄「AIデスクに依頼する」から何でも頼める",
+                "AIトークの下のボタン：「初期設定」「今日やること」「未返信」",
+                "（画面キャプチャを追記予定）",
+                "【関連業務】",
+                "ログイン・通知・Google連携 →『2. ログイン・はじめての設定』",
+                "AI秘書（DRM AGENT）はLINEグループ用の別サービス。AIデスクとは役割が違う"
+              ]
+            },
+            {
+              title: "2. ログイン・はじめての設定",
+              tasks: [
+                "【ログイン】",
+                "招待リンクから登録（招待リンクは兵頭さんに発行を依頼）",
+                "ログインURL・アカウントは『ツール管理 ＞ アカウント・パスワード一覧 ＞ AIデスク』を参照",
+                "【通知をオンにする】",
+                "トーク画面上の「新着メッセージを通知で受け取りましょう」→「通知をオンにする」",
+                "アプリを閉じていても、お客様からの連絡やAIの回答に気づける（通知に本文は出ない）",
+                "iPhoneの場合：先にSafariの共有ボタン →「ホーム画面に追加」で追加し、ホーム画面から開き直してからオンにする",
+                "【Google連携（カレンダー・タスク／3分ほど）】",
+                "① 左メニュー「設定」→「Google 連携」→「Google をつなぐ」",
+                "② つなぎたいGoogleアカウントを選ぶ",
+                "③「Google はこのアプリを確認していません」と出たら「詳細」→「AIデスク（安全ではないページ）に移動」→「続行」",
+                "④ AIデスクに戻ったら、そろえたいGoogleタスクのリストを選ぶ",
+                "つなぐと、AIトークに「Google とつながりました」と届く",
+                "【注意点】",
+                "③の「確認していません」はGoogleの審査前のため出る表示。そのまま進んで大丈夫（ARUKAS-LINE確認済み）",
+                "iPhoneは「ホーム画面に追加」してから開き直さないと通知をオンにできない"
+              ]
+            },
+            {
+              title: "3. MTG・議事録",
+              tasks: [
+                "【主な操作】",
+                "左メニュー「会議」で議事録を確認",
+                "tl;dv・Nottaの議事録を1時間ごとにAIデスクへ自動取り込み（キー登録待ち）",
+                "ChatGPT・ClaudeからMCP経由で議事録を保存することもできる",
+                "（旧フロー：Nottaで録音 → Claudeに貼り付けてタスク抽出）",
+                "（取り込み後の確認方法を追記予定）"
+              ]
+            },
+            {
+              title: "4. タスク（ToDo）",
+              tasks: [
+                "【主な操作】",
+                "左メニュー「タスク」のタスクボードでToDoを登録・管理",
+                "AIトークの「今日やること」：その日のタスクとGoogleカレンダーの予定をAIがまとめて出す",
+                "Googleタスク：選んだリストと、AIデスクのタスク（自分が担当のToDo）が15分ごとに自動でそろう",
+                "Googleタスク側（スマホのアプリ・tasks.google.com）でも同じリストに反映される（2026/11/29 動作確認済み）",
+                "※ 先に『2. ログイン・はじめての設定』のGoogle連携が必要",
+                "（旧フロー：kintone ToDo＋Telegram通知 → AIデスクのタスク＋Googleカレンダーへ）"
+              ]
+            },
+            {
+              title: "5. 台帳（リード・顧客・案件）",
+              tasks: [
+                "【主な操作】",
+                "左メニュー「顧客台帳」",
+                "旧『営業管理（Kintone）』STEP1〜4・STEP8（リード獲得・顧客化・案件登録・活動記録・顧客管理）に当たる部分",
+                "（台帳画面での登録・検索手順を追記予定）"
+              ]
+            },
+            {
+              title: "6. 顧問先とのやりとり（トーク・@AI）",
+              tasks: [
+                "【主な操作】",
+                "左メニュー「トーク」から顧問先のトークを開く",
+                "① 顧問先が写真・質問を送る",
+                "② 職員がトークで「@AI」を呼ぶ",
+                "③ AI（Gemini）が返信の下書きを作る",
+                "④ 職員が内容を確かめてから送る（AIが勝手に送ることはない）",
+                "返し忘れ防止：AIトークの「未返信」で、まだ返していないトークを確認",
+                "トーク一覧の「未読」で未読だけに絞れる。上の検索欄でメッセージ・ファイル名を検索できる",
+                "写真・PDF・契約書はAIデスクのファイルに保存される",
+                "（画面キャプチャを追記予定）"
+              ]
+            },
+            {
+              title: "7. 契約・請求",
+              tasks: [
+                "【主な操作】",
+                "旧『営業管理（Kintone）』STEP5（契約・freeeサイン）・STEP6（請求・入金確認）に当たる部分",
+                "（AIデスクでの扱いを確認のうえ追記予定）"
+              ]
+            },
+            {
+              title: "8. 代理店・担当者・報酬",
+              tasks: [
+                "【主な操作】",
+                "旧『営業管理（Kintone）』STEP7（担当者・報酬）・マスタ（代理店管理）に当たる部分",
+                "（AIデスクでの扱いを確認のうえ追記予定）"
+              ]
+            },
+            {
+              title: "9. kintoneからの移行対応表",
+              tasks: [
+                "【旧 → 新】",
+                "リード管理・顧客管理・案件管理・活動管理 → AIデスクの台帳",
+                "ToDo（kintone） → AIデスクのタスク（Googleカレンダー連携）",
+                "Telegramでの社内連絡・報告 → AI秘書（DRM AGENT）のいるグループチャットへ完全移行（Telegramは使わなくなる）",
+                "Notta・tl;dvの議事録 → AIデスクへ自動取り込み",
+                "契約管理・請求管理・TJ担当者管理・代理店管理 → 確認中",
+                "（切り替え日が決まったら記載）"
+              ]
+            }
           ]
         },
         {
-          title: "3. ToDo登録",
-          tasks: [
-            "【主な操作】",
-            "kintone ToDo作成（中村手動）",
-            "Google Calendarへ自動登録（中村：全員分／各担当者：自分の分のみ）",
-            "TelegramへToDo追加通知"
-          ]
-        },
-        {
-          title: "4. タスク実行",
-          tasks: [
-            "【主な操作】",
-            "担当者が作業",
-            "Telegramへ完了報告",
-            "kintoneでToDo完了（中村手動）"
-          ]
-        },
-        {
-          title: "5. 自動監視",
-          tasks: [
-            "【主な操作】",
-            "Google Calendarから予定自動削除",
-            "TelegramへToDo完了通知",
-            "期限超過はTelegramへ自動通知"
+          title: "定期業務",
+          tasks: [],
+          subsections: [
+            { title: "月次定期業務", tasks: ["【主な業務】", "KPI進捗確認（売上・商談数・成約率）", "案件ステータス整理（kintone更新）", "失注・停滞案件の洗い出し", "次月のアクション設計", "顧客フォロー状況の確認", "紹介・代理店経由の案件確認"] },
+            { title: "年次定期業務", tasks: ["【主な業務】", "年間売上／KPI振り返り", "勝ちパターンの分析（業界・商材・経路）", "失敗パターンの分析", "営業戦略の再設計（ターゲット・導線）", "商材の見直し（売れる／売れない整理）", "代理店・アライアンスの整理", "顧客層の再定義（誰に売るか）"] }
           ]
         }
       ]
     },
     {
-      title: "新・営業業務フロー",
-      group: "業務フロー",
-      images: ["img/ai-desk-overview.jpg", "img/drm-agent-overview.png"],
-      tasks: [
-        "<strong style=\"color:#A21034;\">【このページについて】</strong>kintoneからAIデスクへの移行に合わせた、新しい営業の流れです。いまは骨組みだけで、画面や細かい手順は順次追記します。",
-        "<strong style=\"color:#A21034;\">【切り替えまで】</strong>新規の登録は当面これまでどおり『営業 ＞ 営業管理（Kintone）』の手順で行ってください（kintoneの内容は毎朝5時にAIデスクへ取り込まれます）。",
-        "<strong style=\"color:#A21034;\">【全体の流れ】</strong>MTG・議事録 → タスク化 → 台帳（リード・顧客・案件）→ 顧問先とのやりとり → 契約・請求 → 担当者・報酬",
-        "<strong style=\"color:#A21034;\">【全体図】</strong>下の① AIデスク（トーク・台帳・タスク・議事録）と ② AI秘書＝DRM AGENT（LINEグループでの会話）の2枚です。クリックで拡大できます。"
-      ],
+      title: "MTG議事録",
+      tasks: [],
       subsections: [
         {
-          title: "1. AIデスクとは（全体像）",
-          tasks: [
-            "【概要】",
-            "顧問先とのトーク・台帳・タスク・議事録を1か所で管理する社内アプリ（ARUKAS-LINE開発）",
-            "顧問先（お客様）：自分の会社のトークだけ見られる",
-            "事務所の職員：担当のトーク・台帳を扱う",
-            "kintoneは移行元。いずれ廃止し、AIデスクに一本化する",
-            "【画面の見方】",
-            "左のメニュー：トーク／タスク／顧客台帳／会議／設定",
-            "トーク一覧：顧問先ごとのトークと、自分専用のAIトーク「AIデスク（自分の名前）」が並ぶ",
-            "自分専用のAIトークは事務所の人にだけ表示され、お客様には見えない。下の入力欄「AIデスクに依頼する」から何でも頼める",
-            "AIトークの下のボタン：「初期設定」「今日やること」「未返信」",
-            "（画面キャプチャを追記予定）",
-            "【関連業務】",
-            "ログイン・通知・Google連携 →『2. ログイン・はじめての設定』",
-            "AI秘書（DRM AGENT）はLINEグループ用の別サービス。AIデスクとは役割が違う"
+          title: "定例MTG議事録",
+          tasks: [],
+          subsections: [
+            {
+              title: "2026年",
+              // 追加時は最新を一番上に
+              tasks: [
+                '<a href="https://app.notta.ai/share/b2090faa-eb24-4a76-89ab-7e7194f2f029?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/11/02 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/f84669f7-f4fa-45d7-b5bc-aca8400c89fb?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/19 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/2967d85d-d353-4517-8061-618332640238?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/78b6d0d8-ddd0-46c4-ad9f-147ba977e648?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/28 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/5640a5d5-518a-4fe3-8779-97135fae2a74?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/21 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/9fbe0ac9-d71b-41c4-a29b-26dc15dd9381?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/07 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/bf0a296d-5a4f-43e6-9e14-7605ecc6fb6f?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/31 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/39820e4d-3359-4c8a-b37e-a273af7df5dd?lang=ja-JP&t=9143b4582855daed9ddea766475c7f28" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/24 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/47f86359-452b-48d6-9cd1-61f5dd283e8d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/17 定例MTG議事録</a>',
+                '<a href="https://tldv.io/app/meetings/6a5462b0fdd45e001302122e/" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/13 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/e8580101-3b73-43aa-9491-30b8cbc9522d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/06 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/89dba68f-aa60-4ff0-9ce6-fb910dbedaf2?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/29 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/c34bb00e-99f6-4c72-9177-a973173329a7?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/22 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/dc19485a-970b-438d-852d-368d44144307?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/15 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/df57e333-59da-484c-b5f4-ffad94813656?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/08 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/040a8b64-d312-46e3-9395-cf4ff6b9cff9?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/01 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/cbe2b588-ee79-4fce-ba4a-a3a480978263?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/25 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/5425f3ad-6a78-490d-a5ec-c9f8b48e43d5?lang=ja-JP&t=1f0c019acf69a59e1f0b737f968d4767" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/18 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/4229fb12-a6ce-4416-9d18-1a0ed07b0b94?lang=ja-JP&t=a1e883b3b108d536bcc9d629bf774e0e" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/11 定例MTG議事録</a>',
+                '<a href="https://app.notta.ai/share/ec62cc48-9003-46ce-a0de-dadc9e42f393?lang=ja-JP&t=5d86246c6cf97a8afe9307fbc3b36f5b" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/04 定例MTG議事録</a>'
+              ]
+            }
           ]
         },
         {
-          title: "2. ログイン・はじめての設定",
-          tasks: [
-            "【ログイン】",
-            "招待リンクから登録（招待リンクは兵頭さんに発行を依頼）",
-            "ログインURL・アカウントは『ツール管理 ＞ アカウント・パスワード一覧 ＞ AIデスク』を参照",
-            "【通知をオンにする】",
-            "トーク画面上の「新着メッセージを通知で受け取りましょう」→「通知をオンにする」",
-            "アプリを閉じていても、お客様からの連絡やAIの回答に気づける（通知に本文は出ない）",
-            "iPhoneの場合：先にSafariの共有ボタン →「ホーム画面に追加」で追加し、ホーム画面から開き直してからオンにする",
-            "【Google連携（カレンダー・タスク／3分ほど）】",
-            "① 左メニュー「設定」→「Google 連携」→「Google をつなぐ」",
-            "② つなぎたいGoogleアカウントを選ぶ",
-            "③「Google はこのアプリを確認していません」と出たら「詳細」→「AIデスク（安全ではないページ）に移動」→「続行」",
-            "④ AIデスクに戻ったら、そろえたいGoogleタスクのリストを選ぶ",
-            "つなぐと、AIトークに「Google とつながりました」と届く",
-            "【注意点】",
-            "③の「確認していません」はGoogleの審査前のため出る表示。そのまま進んで大丈夫（ARUKAS-LINE確認済み）",
-            "iPhoneは「ホーム画面に追加」してから開き直さないと通知をオンにできない"
-          ]
-        },
-        {
-          title: "3. MTG・議事録",
-          tasks: [
-            "【主な操作】",
-            "左メニュー「会議」で議事録を確認",
-            "tl;dv・Nottaの議事録を1時間ごとにAIデスクへ自動取り込み（キー登録待ち）",
-            "ChatGPT・ClaudeからMCP経由で議事録を保存することもできる",
-            "（旧フロー：Nottaで録音 → Claudeに貼り付けてタスク抽出）",
-            "（取り込み後の確認方法を追記予定）"
-          ]
-        },
-        {
-          title: "4. タスク（ToDo）",
-          tasks: [
-            "【主な操作】",
-            "左メニュー「タスク」のタスクボードでToDoを登録・管理",
-            "AIトークの「今日やること」：その日のタスクとGoogleカレンダーの予定をAIがまとめて出す",
-            "Googleタスク：選んだリストと、AIデスクのタスク（自分が担当のToDo）が15分ごとに自動でそろう",
-            "Googleタスク側（スマホのアプリ・tasks.google.com）でも同じリストに反映される（2026/11/29 動作確認済み）",
-            "※ 先に『2. ログイン・はじめての設定』のGoogle連携が必要",
-            "（旧フロー：kintone ToDo＋Telegram通知 → AIデスクのタスク＋Googleカレンダーへ）"
-          ]
-        },
-        {
-          title: "5. 台帳（リード・顧客・案件）",
-          tasks: [
-            "【主な操作】",
-            "左メニュー「顧客台帳」",
-            "旧『営業管理（Kintone）』STEP1〜4・STEP8（リード獲得・顧客化・案件登録・活動記録・顧客管理）に当たる部分",
-            "（台帳画面での登録・検索手順を追記予定）"
-          ]
-        },
-        {
-          title: "6. 顧問先とのやりとり（トーク・@AI）",
-          tasks: [
-            "【主な操作】",
-            "左メニュー「トーク」から顧問先のトークを開く",
-            "① 顧問先が写真・質問を送る",
-            "② 職員がトークで「@AI」を呼ぶ",
-            "③ AI（Gemini）が返信の下書きを作る",
-            "④ 職員が内容を確かめてから送る（AIが勝手に送ることはない）",
-            "返し忘れ防止：AIトークの「未返信」で、まだ返していないトークを確認",
-            "トーク一覧の「未読」で未読だけに絞れる。上の検索欄でメッセージ・ファイル名を検索できる",
-            "写真・PDF・契約書はAIデスクのファイルに保存される",
-            "（画面キャプチャを追記予定）"
-          ]
-        },
-        {
-          title: "7. 契約・請求",
-          tasks: [
-            "【主な操作】",
-            "旧『営業管理（Kintone）』STEP5（契約・freeeサイン）・STEP6（請求・入金確認）に当たる部分",
-            "（AIデスクでの扱いを確認のうえ追記予定）"
-          ]
-        },
-        {
-          title: "8. 代理店・担当者・報酬",
-          tasks: [
-            "【主な操作】",
-            "旧『営業管理（Kintone）』STEP7（担当者・報酬）・マスタ（代理店管理）に当たる部分",
-            "（AIデスクでの扱いを確認のうえ追記予定）"
-          ]
-        },
-        {
-          title: "9. kintoneからの移行対応表",
-          tasks: [
-            "【旧 → 新】",
-            "リード管理・顧客管理・案件管理・活動管理 → AIデスクの台帳",
-            "ToDo（kintone） → AIデスクのタスク（Googleカレンダー連携）",
-            "Telegramでの社内連絡・報告 → AI秘書（DRM AGENT）のいるグループチャットへ完全移行（Telegramは使わなくなる）",
-            "Notta・tl;dvの議事録 → AIデスクへ自動取り込み",
-            "契約管理・請求管理・TJ担当者管理・代理店管理 → 確認中",
-            "（切り替え日が決まったら記載）"
+          title: "その他MTG議事録",
+          tasks: [],
+          subsections: [
+            {
+              title: "2026年",
+              // 追加時は最新を一番上に
+              tasks: [
+                '<a href="https://app.notta.ai/share/a14c75e8-87ac-402f-9ab9-6ac8caa4cad1?lang=ja-JP&t=43cf91ab47f22277f4a560a3c92a61a8" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 AI秘書 成富さん&兵頭さん</a>',
+                '<a href="https://app.notta.ai/share/5916a6cd-0d52-44ad-ba6f-c4f743315f2c?lang=ja-JP&t=4584a1b1296431d8004b5fc0b25ba404" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+                '<a href="https://app.notta.ai/share/a7e43290-0d88-424d-8d89-13efe689386c?lang=ja-JP&t=713d8f60a65d96b8dbcdcb99aeb7c665" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+                '<a href="https://app.notta.ai/share/01ac44da-0971-44a5-9d18-7ffc3f5edebe?lang=ja-JP&t=0a8d534d816cce6f42301d4fc935d96c" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+                '<a href="https://app.notta.ai/share/1632bb1b-5227-4f9f-bb3e-41726b0c95a5?lang=ja-JP&t=eb7ecd42c13474745d208ce797958cb4" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE&展示会 れい＆ひろ＆ひさ</a>'
+              ]
+            }
           ]
         }
       ]
     },
     {
-      title: "定期業務",
-      group: "業務フロー",
-      tasks: [],
-      subsections: [
-        { title: "月次定期業務", tasks: ["【主な業務】", "KPI進捗確認（売上・商談数・成約率）", "案件ステータス整理（kintone更新）", "失注・停滞案件の洗い出し", "次月のアクション設計", "顧客フォロー状況の確認", "紹介・代理店経由の案件確認"] },
-        { title: "年次定期業務", tasks: ["【主な業務】", "年間売上／KPI振り返り", "勝ちパターンの分析（業界・商材・経路）", "失敗パターンの分析", "営業戦略の再設計（ターゲット・導線）", "商材の見直し（売れる／売れない整理）", "代理店・アライアンスの整理", "顧客層の再定義（誰に売るか）"] }
-      ]
-    },
-    {
-      title: "定例MTG議事録",
-      group: "MTG議事録",
+      title: "営業管理",
       tasks: [],
       subsections: [
         {
-          title: "2026年",
-          // 追加時は最新を一番上に
+          title: "営業管理（Kintone）",
+          kintoneTabs: true,
+          mapImage: "kintone-eigyo-map.png",
+          topImage: "img/kt_02_space_top.png",
+          topMobileImages: ["kintone-overview_mobile_1.jpg", "kintone-overview_mobile_2.jpg", "kintone-overview_mobile_3.jpg"],
+          topPcTasks: [
+            "<strong style=\"color:#A21034;\">【このページの役割】</strong>ここは営業の“操作手順（Kintoneでの登録・管理のやり方）”です。業務の全体像・位置づけは『営業 ＞ 業務フロー ＞ 営業業務フロー』を参照してください。",
+            "<strong style=\"color:#A21034;\">【基本フロー（使う順番）】</strong>STEP1 リード獲得（Eight名刺連携 or 手動）→ STEP2 顧客化（アクションで顧客管理を新規作成）→ STEP3 案件登録 → STEP4 活動を記録 → STEP5 契約（freeeサイン）→ STEP6 請求 → STEP7 担当者・報酬の登録。全履歴は STEP8 顧客管理 に自動集約されます。迷ったらこの順番に戻ってください。",
+            "✅ アプリ仕様（必須項目・ルックアップ）の実機照合日：2026-07-14（全9アプリをkintone APIで実機照合済み）",
+            "税務キーパー営業管理とは、リード取得から案件・契約・請求までの一連の営業フローを一元管理するページです。各アプリ（リード管理・案件管理・活動管理・契約管理・請求管理・顧客管理・代理店管理）を通じて、営業活動全体の進捗を可視化・管理します。",
+            "画面左の赤枠は営業マニュアルとなっており、操作方法や運用ルールを確認することができます。画面右の赤枠は、Kintoneで使用するアプリ一覧となっており、各管理ページへ遷移することができます。",
+            "基本的な操作は、右側のアプリ一覧から各管理ページへ遷移して行います。"
+          ],
+          topMobileTasks: [
+            "<strong style=\"color:#A21034;\">【このページの役割】</strong>ここは営業の“操作手順（Kintoneでの登録・管理のやり方）”です。業務の全体像・位置づけは『営業 ＞ 業務フロー ＞ 営業業務フロー』を参照してください。",
+            "<strong style=\"color:#A21034;\">【基本フロー（使う順番）】</strong>STEP1 リード獲得（Eight名刺連携 or 手動）→ STEP2 顧客化（アクションで顧客管理を新規作成）→ STEP3 案件登録 → STEP4 活動を記録 → STEP5 契約（freeeサイン）→ STEP6 請求 → STEP7 担当者・報酬の登録。全履歴は STEP8 顧客管理 に自動集約されます。迷ったらこの順番に戻ってください。",
+            "✅ アプリ仕様（必須項目・ルックアップ）の実機照合日：2026-07-14（全9アプリをkintone APIで実機照合済み）",
+            "税務キーパー営業管理とは、リード取得から案件・契約・請求までの一連の営業フローを一元管理するページです。各アプリ（リード管理・案件管理・活動管理・契約管理・請求管理・顧客管理・代理店管理）を通じて、営業活動全体の進捗を可視化・管理します。",
+            "モバイル版では、左上のメニューから「スペース」を選択し、「税務キーパー＆TJ営業管理」へ遷移します。",
+            "画面上部の「内容」タブでは営業マニュアルを確認することができます。操作方法や運用ルールはここから参照してください。",
+            "「アプリ」タブを選択すると、Kintoneで使用する各アプリ一覧が表示され、リード管理・案件管理・活動管理・契約管理・請求管理などの各ページへ遷移できます。",
+            "基本的な操作は、「アプリ」タブから各管理ページへ遷移して行います。"
+          ],
+          tasks: [],
+          subsections: [
+            {
+              title: "STEP0｜はじめに（3分・用語とIDの流れ）",
+              tasks: ["<b>Kintoneが初めての人はここから。</b>用語5つと『IDの鎖』だけ理解すれば、あとは各STEPの手順どおりに進めます。"],
+              children: [
+                { title: "STEP0-1 用語とIDの流れ（これだけ読めば迷子にならない）", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：Kintone営業管理の全体像と「ID の鎖」を理解する（読むだけ）",
+                      "⏱ <b>工数目安</b>：3分",
+                      "Kintoneが初めての人は、操作を始める前にこのページだけ読んでください。",
+                      "入口はkintoneのポータルです。ログイン後、右のスペース一覧から<b>『税務キーパー＆TJ営業管理』</b>を開きます（画像①の赤枠）。",
+                    ],
+                    images: ["img/kt_01_portal.png"]
+                  },
+                  {
+                    heading: "用語ミニ辞典（5つだけ）",
+                    items: [
+                      "<b>リード</b>＝見込み客。名刺交換した・問い合わせが来た段階の相手（まだ商談していない）。",
+                      "<b>顧客</b>＝商談が始まった相手。リードを『昇格』させたもの。",
+                      "<b>案件</b>＝1つの商談・提案のこと。同じ顧客に複数の案件があってもOK（例：税務顧問と節税ショットで2案件）。",
+                      "<b>活動</b>＝商談・電話・メールなどの対応記録。",
+                      "<b>契約・請求</b>＝受注後の書類まわり。契約はfreeeサイン、請求は入金確認まで追跡します。",
+                    ]
+                  },
+                  {
+                    heading: "いちばん大事：IDの鎖",
+                    items: [
+                      "このKintoneは <b>リードID → 顧客ID → 案件ID</b> という『IDの鎖』でデータがつながっています。",
+                      "リードを顧客化すると<b>顧客ID</b>が生まれ、顧客から案件を作ると<b>案件ID</b>が生まれます。活動・契約・請求はこのIDを選んで登録します。",
+                      "【ポイント】登録のとき『正しいIDを選ぶ』ことだけ守れば、データは自動で顧客管理に集まります。逆にIDを間違えると、別の会社の履歴に混ざります。IDは会社名とセットで必ず確認しましょう。",
+                    ]
+                  },
+                  {
+                    heading: "全STEPの工数一覧（1件あたりの目安）",
+                    items: [
+                      "STEP1-1 Eight名刺連携：<b>ほぼ0分</b>（自動。同期確認のみ30秒）",
+                      "STEP1-2 リード手動登録：<b>2〜3分</b>",
+                      "STEP2-1 顧客化（アクション）：<b>1〜2分</b>",
+                      "STEP3-1 案件登録：<b>2〜3分</b>",
+                      "STEP4-1 活動記録：<b>1〜2分</b>（商談直後に書くのがコツ）",
+                      "STEP5-1 契約書申請〜締結：<b>5〜10分</b>（＋先方の押印待ち時間）",
+                      "STEP6-1 請求書申請：<b>2〜3分</b>（入金確認は月次でまとめて）",
+                      "STEP7-1 担当者・報酬登録：<b>3〜5分</b>",
+                      "リード獲得から請求まで、自分の入力作業は<b>合計20〜30分/1社</b>が目安です。",
+                    ]
+                  },
+                  {
+                    heading: "困ったときは",
+                    items: [
+                      "どの画面にいるか分からなくなったら → ページ上部の<b>基本フロー</b>に戻る。",
+                      "レコードが見つからない → <b>共通操作 C-1 アプリ内検索</b>（会社名の一部でOK）。",
+                      "入力ミスに気づいた → レコードを開いて鉛筆アイコンで編集。誰が変更したかは<b>変更履歴</b>（C-3）に残るので怖がらなくて大丈夫。",
+                    ]
+                  }
+                ] }
+              ]
+            },
+            {
+              title: "STEP1｜リードを獲得する（①リード管理）",
+              tasks: ["すべての営業はここから始まります。見込み客（リード）を<b>Eight名刺連携</b>または<b>手動</b>で登録します。代理店からの紹介リードは、代理店IDを入力して紹介元を紐づけます（代理店の登録は下の『マスタ｜代理店管理』）。", "【営業窓口】新規の問い合わせと営業の連絡は <b>admin@zeimu-keeper.co.jp</b> を窓口にします（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"], image: "01_lead_management_overview.jpg", mobileImage: "01_lead_management_overview_mobile.jpg",
+              children: [
+                { title: "STEP1-1 Eight名刺連携で自動登録", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：名刺交換した相手が、自動でリード管理に入っている状態にする",
+                      "⏱ <b>工数目安</b>：自分の作業はほぼゼロ（同期確認のみ・30秒）",
+                      "📥 <b>始める前に用意するもの</b>：Eightアプリで名刺をスキャン済みであること",
+                    ]
+                  },
+                  {
+                    heading: "手順1　Eightで名刺をスキャンする",
+                    items: [
+                      "名刺交換をしたら、<b>その日のうちに</b>Eightアプリで名刺を撮影します。ここまでやれば、あとは自動でKintoneに連携されます。",
+                    ]
+                  },
+                  {
+                    heading: "手順2　リード管理に入ったことを確認する",
+                    items: [
+                      "Kintoneの「リード管理」を開き、相手が一覧に追加されているか確認します（画像①）。同期はメールアドレスをキーに定期的に実行されます。",
+                      "追加されたレコードを開き、Eightが埋めてくれない項目（流入経路・代理店IDなど）があれば補完します。",
+                    ],
+                    images: ["02_eight_card_registration.jpg"],
+                    mobileImages: ["02_eight_card_registration_mobile.jpg"]
+                  },
+                  {
+                    heading: "手順3　商談になりそうなら顧客化へ",
+                    items: [
+                      "見込みがある相手は、レコード内の「顧客管理を新規作成する」ボタンから顧客化します（→ <b>STEP2</b> の手順へ）。",
+                    ]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ リード一覧に相手の会社名・氏名が表示されている",
+                      "□ メールアドレスが入っている（同期のキーなので空はNG）",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるトラブル",
+                    items: [
+                      "【トラブル：同期が0件になったら】リード管理アプリの設定変更が原因のことが多いです。① Eightが送らない項目を必須にした（例：流入経路）→ 必須を外すか初期値を設定 ② Eight連携項目（メールアドレス等）をルックアップのコピー先に指定した → 連携対象外になるため解除 ③ ルックアップ項目（代理店ID等）を必須にした → 解除。設定変更後は必ず『アプリを更新』を押し、同期履歴の件数が1以上になれば復旧です。",
+                      "【ポイント】Eight連携は一方向・メールアドレスをキーにした差分方式です。同期件数が回を追うごとに減っていくのは『新規の名刺だけが送られている』正常動作の場合があります。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（案件登録・営業アクション）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客担当者情報：姓・名・メールアドレス", "顧客基本情報：会社名・郵便番号・住所"], footnote: "※2026-07-14 kintone API照合済み。以前必須だった流入経路・リードステータス等は、Eight名刺連携との干渉（同期0件エラー）を防ぐため必須を解除しています。" } },
+                { title: "STEP1-2 手動で登録する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：名刺以外の経路（HP問い合わせ・紹介・SNS）の見込み客をリード管理に登録する",
+                      "⏱ <b>工数目安</b>：1件 2〜3分",
+                      "📥 <b>始める前に用意するもの</b>：相手の会社名・姓名・メールアドレス・住所（必須6項目のぶん）",
+                    ]
+                  },
+                  {
+                    heading: "手順1　リード管理で「＋」を押す",
+                    items: [
+                      "リード管理を開き、右上の「＋」ボタンでレコードを新規作成します（画像①）。",
+                    ],
+                    images: ["img/kt_03_lead_list.png"],
+                    mobileImages: ["03_manual_registration_mobile.jpg"]
+                  },
+                  {
+                    heading: "手順2　必須6項目＋流入経路を入力する",
+                    items: [
+                      "必須（＊）は6つ：<b>姓・名・メールアドレス・会社名・郵便番号・住所</b>（画像②・画像③）。",
+                      "【ポイント】流入経路は必須ではありませんが、後で『どこから来たリードが受注につながるか』を分析する要なので、<b>必ず入れる運用</b>にしています。",
+                      "代理店からの紹介の場合は<b>代理店ID</b>を入力して［取得］を押します（IDは『マスタ｜代理店管理』で確認）。",
+                    ],
+                    images: ["03_manual_registration_2.jpg", "03_manual_registration_3.jpg", "img/kt_05_lead_form_lower.png"]
+                  },
+                  {
+                    heading: "手順3　保存する",
+                    items: [
+                      "保存するとリードIDが自動発行されます（画像④）。これで登録完了。商談が始まったらSTEP2で顧客化します。",
+                    ],
+                    images: ["03_manual_registration_4.jpg"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ リードIDが発行されている",
+                      "□ 流入経路が入っている（分析用）",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【ミス】郵便番号・住所が分からず保存できない → 会社HPの会社概要ページで確認して埋めます（必須のため空欄では保存できません）。",
+                      "【ミス】同じ会社を二重登録 → 登録前に会社名でアプリ内検索（C-1）して重複がないか確認しましょう。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（案件登録・営業アクション）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客担当者情報：姓・名・メールアドレス", "顧客基本情報：会社名・郵便番号・住所"], footnote: "※2026-07-14 kintone API照合済み。以前必須だった流入経路・リードステータス等は、Eight名刺連携との干渉（同期0件エラー）を防ぐため必須を解除しています。" } }
+              ]
+            },
+            {
+              title: "STEP2｜リードを顧客化する（⑥顧客管理）",
+              tasks: ["商談が始まったらリードを<b>顧客</b>に昇格させます。ここで発行される<b>顧客IDが、以降の案件・契約・請求すべての親</b>になります。"],
+              children: [
+                { title: "STEP2-1 アクション『顧客管理を新規作成する』で顧客化", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：リードを顧客に昇格させ、<b>顧客ID（以降すべての親）</b>を発行する",
+                      "⏱ <b>工数目安</b>：1件 1〜2分",
+                      "📥 <b>始める前に用意するもの</b>：対象のリードレコード（STEP1で登録済み）",
+                    ]
+                  },
+                  {
+                    heading: "手順1　リードのレコードから専用ボタンを押す",
+                    items: [
+                      "リードのレコードを開き、<b>「顧客管理を新規作成する」</b>ボタンをタップします（画像①）。リードの情報（会社名・氏名→代表者名など）が自動で転記された顧客レコードが開きます。",
+                      "【ポイント】リード→顧客の引き継ぎは、ルックアップではなくこの『アクション』を使う設計です。ルックアップは取得ボタンの押し忘れが起きやすいのに対し、アクションはボタン1回で全フィールドをまとめて転記できます。",
+                    ],
+                    images: ["img/kt_06_lead_record_action.png"],
+                    mobileImages: ["04_add_contact_mobile.png"]
+                  },
+                  {
+                    heading: "手順2　顧客の必須4項目を入力する",
+                    items: [
+                      "転記されなかった項目を入力します。必須（＊）は<b>業種・売上レンジ・決算月・顧客ステータス</b>の4つ（画像②・画像③）。",
+                      "決算月は後の提案タイミング（節税など）に直結する重要項目です。不明なら商談で必ず聞きましょう。",
+                    ],
+                    images: ["04_add_contact_2.png", "04_add_contact_3.png"]
+                  },
+                  {
+                    heading: "手順3　保存して顧客IDを確認する",
+                    items: [
+                      "保存すると<b>顧客ID</b>が発行されます（画像④）。この顧客IDが案件・契約・請求すべての親になります。続けて「案件を登録する」からSTEP3へ進めます。",
+                    ],
+                    images: ["04_add_contact_4.png"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 顧客IDが発行されている",
+                      "□ リードIDが顧客レコードに入っている（履歴がつながる）",
+                      "□ 必須4項目（業種・売上レンジ・決算月・顧客ステータス）が入っている",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【注意】アクションは『ボタンを押した時点のコピー』です。後からリード側の情報を修正しても、作成済みの顧客レコードには自動反映されません（顧客側も手で修正してください）。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（案件・契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["業種", "売上レンジ", "決算月", "顧客ステータス"], footnote: "※2026-07-14 kintone API照合済み（記載どおり）。" } }
+              ]
+            },
+            {
+              title: "STEP3｜案件を登録する（②案件管理）",
+              tasks: ["顧客に対する商談・提案を<b>案件</b>として登録します。商談・案件管理の中心となるアプリで、活動・契約・請求と相互に連携します。"], images: ["07_deal_to_billing_overview.jpg", "06_register_deal_1.png"], mobileImage: "07_deal_to_billing_overview_mobile.jpg",
+              children: [
+                { title: "STEP3-1 顧客IDから案件を登録する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：商談・提案を案件として登録し、<b>案件ID</b>を発行する",
+                      "⏱ <b>工数目安</b>：1件 2〜3分",
+                      "📥 <b>始める前に用意するもの</b>：顧客ID（STEP2で発行済み）・提案する商材が決まっていること",
+                    ]
+                  },
+                  {
+                    heading: "手順1　「案件管理を登録する」を開く",
+                    items: [
+                      "顧客レコードの「案件を登録する」から、または案件管理アプリの「＋」から新規作成します（画像①）。",
+                      "<b>顧客ID</b>を選択します。会社名とIDが一致しているか必ず確認（IDの鎖のいちばん大事なポイント）。",
+                    ],
+                    images: ["img/kt_07_deal_form_top.png"],
+                    mobileImages: ["06_register_deal_mobile.png"]
+                  },
+                  {
+                    heading: "手順2　必須3項目＋営業管理用の項目を入力する",
+                    items: [
+                      "必須（＊）は<b>顧客ID・案件ステータス・提案商材</b>の3つ（画像①）。",
+                      "【ポイント】必須ではありませんが、<b>受注確度・受注予定日・次回アクション予定日</b>を入れると、営業会議の一覧・パイプライン管理でそのまま使えます。空のままだと『追えない案件』になります。",
+                    ],
+                    images: ["img/kt_08_deal_form_mid.png"]
+                  },
+                  {
+                    heading: "手順3　保存して案件IDを確認する",
+                    items: [
+                      "保存すると<b>案件ID</b>が発行され、顧客管理の見込案件一覧にも自動反映されます（画像④）。以降の活動（STEP4）・契約（STEP5）・請求（STEP6）はこの案件IDに紐づけます。",
+                    ],
+                    images: ["06_register_deal_5.png", "img/kt_09_deal_form_memo_refs.png"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 案件IDが発行されている",
+                      "□ 顧客管理の『見込案件一覧』にこの案件が表示されている",
+                      "□ 受注確度・受注予定日が入っている（推奨）",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【ミス】同じ商談を2案件作ってしまう → 登録前に顧客レコードの見込案件一覧を確認。",
+                      "【ミス】失注時に放置 → 案件ステータスを『失注』にし、失注理由を入れて閉じます（分析に使います）。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客ID", "案件ステータス", "提案商材"], footnote: "※2026-07-14 kintone API照合済み。以前記載の『顧客課題』フィールドは現在存在せず、案件種別①は必須ではありません。" } }
+              ]
+            },
+            {
+              title: "STEP4｜活動を記録する（③活動管理）",
+              tasks: ["商談・電話・メールなどの対応履歴を記録します。記録した活動は案件と顧客の両方に自動反映され、引き継ぎ・振り返りの土台になります。"], image: "10_register_activity_step1.png", mobileImage: "10_register_activity_step1_mobile.png",
+              children: [
+                { title: "STEP4-1 商談・対応を記録する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：商談・電話・メールの対応履歴を案件に紐づけて残す",
+                      "⏱ <b>工数目安</b>：1件 1〜2分（<b>商談直後</b>に書くのがコツ。翌日は忘れます）",
+                      "📥 <b>始める前に用意するもの</b>：案件ID（STEP3で発行済み）",
+                    ]
+                  },
+                  {
+                    heading: "手順1　「活動を登録する」を開き案件IDを選ぶ",
+                    items: [
+                      "案件レコードの<b>「活動を登録する」</b>ボタンをタップし（画像①の赤枠）、対象の<b>案件ID</b>を選択します（画像②）。",
+                    ],
+                    images: ["img/kt_10_deal_record_actions.png", "11_register_activity_step2_1.png"],
+                    mobileImages: ["img/kt_10_deal_record_actions.png", "11_register_activity_step2_mobile.png"]
+                  },
+                  {
+                    heading: "手順2　対応内容を入力して保存する",
+                    items: [
+                      "対応日・対応種別（対面／オンライン／電話／メール）・対応内容・対応結果（検討中／保留／受注／NG）を入力して保存します（画像②）。",
+                      "保存すると案件と顧客の両方の活動履歴一覧に自動反映されます。",
+                      "【ポイント】対応内容は『次の担当者が読んでも状況が分かる』レベルで書きます：相手の反応・宿題・次アクションの3点セット。",
+                    ],
+                    images: ["11_register_activity_step2_2.png"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 顧客管理の『活動履歴一覧』に今日の記録が表示されている",
+                      "□ 対応結果が入っている",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【ミス】活動を溜めて週末にまとめ書き → 内容が薄くなり引き継ぎに使えません。1件2分・商談直後を徹底。",
+                    ]
+                  }
+                ] }
+              ]
+            },
+            {
+              title: "STEP5｜契約する（④契約管理・freeeサイン）",
+              tasks: ["受注が決まったら契約書を申請し、freeeサインで締結します。契約内容・契約期間を登録し、請求管理へつなぎます。"], image: "12_contract_apply_step1.png", mobileImage: "12_contract_apply_step1_mobile.png",
+              children: [
+                { title: "STEP5-1 契約書の申請〜freeeサイン締結", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：受注した案件の契約書を申請し、freeeサインで締結、締結済み契約書を保管する",
+                      "⏱ <b>工数目安</b>：申請 5〜10分（＋先方の押印待ち。電子なら当日〜数日）",
+                      "📥 <b>始める前に用意するもの</b>：顧客ID・案件ID・契約条件（金額・期間）が確定していること",
+                    ]
+                  },
+                  {
+                    heading: "手順1　契約情報を登録する",
+                    items: [
+                      "「契約書を申請する」をタップし、<b>顧客ID</b>を選択します（画像①）。",
+                      "契約ステータス・締結日（予定）・契約開始日／終了日・契約条件を入力して保存します（画像②）。",
+                      "保存後、案件管理・顧客管理の契約管理一覧へ自動反映されます。",
+                    ],
+                    images: ["img/kt_12_contract_form.png", "13_contract_apply_step2_2.png"]
+                  },
+                  {
+                    heading: "手順2　freeeサインで締結する",
+                    items: [
+                      "押印方式が『電子』の場合はfreeeサインで契約書を送付・締結します。",
+                    ]
+                  },
+                  {
+                    heading: "手順3　締結後の対応（契約書の保管）",
+                    items: [
+                      "freeeサインで締結が完了したら、契約書PDFをダウンロードします。",
+                      "<b>締結日</b>を確定値に更新し、契約書1〜4の添付欄へアップロードします（画像①）。契約書が複数ある場合は種類ごとに分けて添付します。",
+                      "契約ステータスを『契約締結済』に更新します。",
+                    ],
+                    images: ["img/kt_13_contract_form_lower.png", "13_contract_apply_step2_3.png"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 契約ステータスが『契約締結済』になっている",
+                      "□ 締結日が入っている（必須）",
+                      "□ 契約書PDFが添付されている",
+                      "□ 続けてSTEP6（請求）とSTEP7（担当者・報酬）へ",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【ミス】締結完了後にPDF添付を忘れる → 後から契約内容を確認できるのはこの添付だけです。締結日入力とセットで習慣化。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（請求管理）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["契約ステータス", "締結日", "顧客ID"], footnote: "※2026-07-14 kintone API照合済み。締結日・顧客IDが必須になり、案件種別①は必須ではなくなりました。" } }
+              ]
+            },
+            {
+              title: "STEP6｜請求する（⑤請求管理）",
+              tasks: ["契約に基づき請求書を申請し、入金までを管理します。請求ステータス・入金ステータス・督促の状況をこのアプリで追跡します。", "【送付元】請求書は必ず <b>invoice@zeimu-keeper.co.jp</b> から送付します（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"], image: "14_invoice_apply_step1.png", mobileImage: "14_invoice_apply_step1_mobile.png",
+              children: [
+                { title: "STEP6-1 請求書の申請〜入金確認", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：契約に基づき請求を登録し、入金完了まで追跡する",
+                      "⏱ <b>工数目安</b>：申請 1件 2〜3分。入金確認は月次でまとめて（月末〜月初）",
+                      "📥 <b>始める前に用意するもの</b>：顧客ID・請求金額・入金方法・支払期限",
+                    ]
+                  },
+                  {
+                    heading: "手順1　「請求書を申請する」を開き顧客IDを選ぶ",
+                    items: [
+                      "「請求書を申請する」をタップし、<b>顧客ID</b>を選択します（画像①）。",
+                    ],
+                    images: ["15_invoice_apply_step2_1.png"],
+                    mobileImages: ["15_invoice_apply_step2_mobile.png"]
+                  },
+                  {
+                    heading: "手順2　請求情報を入力して保存する",
+                    items: [
+                      "請求日・請求金額・入金方法（銀行振込／口座振替／カード等）・支払期限を入力します（画像②）。消費税・税込請求額は自動計算されます。",
+                      "必須（＊）は<b>請求書発行（発行済／未発行）・督促要否・顧客ID</b>の3つです（画像③）。",
+                      "保存すると案件管理・顧客管理の請求管理一覧に自動反映されます。",
+                    ],
+                    images: ["15_invoice_apply_step2_2.png", "15_invoice_apply_step2_3.png"]
+                  },
+                  {
+                    heading: "手順3　入金を確認して更新する（月次）",
+                    items: [
+                      "入金があったら<b>入金日・入金金額・入金ステータス（入金完了）</b>を更新します。",
+                      "支払期限を過ぎても未入金の場合は、督促ステータス（1回目督促→2回目督促→解消）で対応状況を管理します。",
+                    ]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 請求ステータスと入金ステータスが実態と一致している",
+                      "□ 期限超過の未入金に督促ステータスが付いている",
+                    ]
+                  },
+                  {
+                    heading: "⚠️ よくあるミス",
+                    items: [
+                      "【ミス】入金ステータスの放置 → 月次の入金確認で必ず棚卸しします。",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や請求処理を進めることができません。", itemsLabel: "必須項目は以下の通りです：", items: ["請求書発行（発行済／未発行）", "督促要否", "顧客ID"], footnote: "※2026-07-14 kintone API照合済み。顧客IDが必須項目に追加されています。" } }
+              ]
+            },
+            {
+              title: "STEP7｜担当者・報酬を登録する（⑧TJ担当者管理）",
+              tasks: ["契約が決まったら、TJ側の担当者と報酬（顧問料・記帳代行料・決算申告料）を登録します。担当割当と売上配分の計算根拠になります。", "【決算書のやり取り】決算書の送付と受け取りは必ず <b>kessan@zeimu-keeper.co.jp</b> で行います（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"],
+              children: [
+                { title: "STEP7-1 担当者・報酬を登録する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：契約済み顧問先のTJ側担当者と報酬（顧問料・記帳代行料・決算申告料）を登録する",
+                      "⏱ <b>工数目安</b>：1件 3〜5分",
+                      "📥 <b>始める前に用意するもの</b>：顧客ID・契約条件（報酬額・担当の割り振り）",
+                    ]
+                  },
+                  {
+                    heading: "手順1　顧客IDと基本情報を入力する",
+                    items: [
+                      "TJ担当者管理アプリで「＋」から新規作成し、<b>顧客ID（必須）</b>と会社名・案件IDを入力します（画像①）。",
+                      "<b>流入経路（必須）</b>を選択します（担当者名・HP・SNS・広告・その他）。",
+                    ],
+                    images: ["img/kt_16_tj_form_top.png"]
+                  },
+                  {
+                    heading: "手順2　担当者と配分を設定する",
+                    items: [
+                      "主担当者・副担当者を選択します。",
+                      "副担当者がいる場合は<b>副担当者配分（％）</b>と<b>配分対象</b>（顧問料／記帳代行料／顧問料＋記帳代行料）を設定します。売上配分の計算根拠になります。",
+                    ]
+                  },
+                  {
+                    heading: "手順3　報酬情報を入力する",
+                    items: [
+                      "顧問料（月額）・記帳代行料（月額）・決算申告料を入力します。<b>年間顧問料は自動計算</b>されます（画像①）。",
+                      "案件種別（確定申告／記帳代行／決算申告）・顧問種別・決算月・決算書確認者を設定します。",
+                    ],
+                    images: ["img/kt_17_tj_form_fees.png"]
+                  },
+                  {
+                    heading: "手順4　関与日を入力する",
+                    items: [
+                      "関与日（関与開始日）を入力します。解約・契約終了の際は<b>関与終了日</b>を入れて履歴として残します（レコードは削除しない）。",
+                    ]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 顧問料・配分が契約書の条件と一致している",
+                      "□ 年間顧問料の自動計算値が想定どおり",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客ID", "流入経路"], footnote: "※2026-07-14 kintone API照合済み。" } }
+              ]
+            },
+            {
+              title: "STEP8｜顧客管理で全体を見る（⑥顧客管理＝最終集約）",
+              tasks: ["STEP1〜7で登録した情報は、<b>すべて顧客IDに紐づいて顧客管理に集約</b>されます。顧客レコードを開けば、その顧客の全履歴（案件・活動・契約・請求）を一望できます。"], images: ["customer-management_1.png", "04_add_contact_1.png"],
+              children: [
+                { title: "STEP8-1 関連レコード一覧で全履歴を確認する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：1つの顧客について、案件・活動・契約・請求の全履歴を1画面で把握する",
+                      "⏱ <b>工数目安</b>：閲覧のみ（登録作業なし）。商談前・引き継ぎ・顧問先対応の前に開く習慣を",
+                    ]
+                  },
+                  {
+                    heading: "手順1　顧客管理でレコードを開く",
+                    items: [
+                      "顧客管理アプリで対象の会社を開きます（会社名でアプリ内検索が早い）。",
+                      "レコード下部に<b>見込案件一覧・活動履歴一覧・契約管理一覧・請求管理一覧</b>が自動表示されます（画像①・画像②）。これがSTEP1〜7で登録してきた情報の最終集約です。",
+                    ],
+                    images: ["img/kt_14_customer_related_records.png", "img/kt_15_customer_all_refs.png"]
+                  },
+                  {
+                    heading: "手順2　各一覧からドリルダウンする",
+                    items: [
+                      "各一覧の行をクリックすると、該当の案件・活動・契約・請求レコードへ移動できます。",
+                      "【ポイント】『この会社、今どういう状態だっけ？』と思ったら、各アプリを別々に探すのではなく<b>まず顧客レコードを開く</b>。それがこの設計の使い方です。",
+                    ]
+                  },
+                  {
+                    heading: "✅ 完了チェック（データが健全な状態）",
+                    items: [
+                      "□ 一覧に想定どおりの案件・契約・請求が並んでいる（並んでいなければIDの紐づけミス）",
+                      "□ 顧客ステータスが実態（商談中／契約済など）と一致している",
+                    ]
+                  }
+                ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（案件・契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["業種", "売上レンジ", "決算月", "顧客ステータス"], footnote: "※2026-07-14 kintone API照合済み（記載どおり）。" } }
+              ]
+            },
+            {
+              title: "マスタ｜代理店管理（⑦・紹介元）",
+              tasks: ["紹介元となる代理店のマスタです。代理店IDをリード・案件に入力すると、代理店ごとの紹介実績・進捗を一覧で確認できます。"], image: "agency-management_1.png",
+              children: [
+                { title: "M-1 代理店を登録する", phases: [
+                  {
+                    heading: "このページでやること",
+                    items: [
+                      "🎯 <b>ゴール</b>：紹介元となる代理店をマスタ登録し、代理店IDを発行する",
+                      "⏱ <b>工数目安</b>：1件 3分（新規代理店の契約時のみ）",
+                    ]
+                  },
+                  {
+                    heading: "手順1　代理店情報を入力する",
+                    items: [
+                      "代理店管理アプリで「＋」から、代理店名・担当者・連絡先・契約締結日を入力し保存します（画像①）。保存すると<b>代理店ID</b>が自動発行されます。",
+                    ],
+                    images: ["agency-management_2.png"]
+                  },
+                  {
+                    heading: "手順2　リード・案件に代理店IDを入力して紐づける",
+                    items: [
+                      "この代理店からの紹介リード・案件には、登録時に<b>代理店ID</b>を入力し［取得］を押して紐づけます（ルックアップ）。",
+                      "代理店レコード下部の『代理店リード一覧』『代理店案件一覧』で、代理店ごとの紹介実績・進捗を一覧確認できます（画像②）。",
+                    ],
+                    images: ["agency-management_3.png"]
+                  },
+                  {
+                    heading: "✅ 完了チェック",
+                    items: [
+                      "□ 代理店IDが発行されている",
+                      "□ 紹介案件が代理店レコードの一覧に表示されている",
+                    ]
+                  }
+                ], displaySpec: { title: "代理店リード・案件一覧について", description: "代理店管理アプリでは、代理店IDをもとに関連する情報が自動反映されます。", items: [ { id: "代理店リード一覧", source: "リード管理", fields: ["会社名", "代表者", "流入経路", "リードステータス", "次回アクション予定日"] }, { id: "代理店案件一覧", source: "案件管理", fields: ["会社名", "案件種別①", "案件種別②", "案件ステータス", "次回アクション予定日", "次回アクション内容"] } ] } }
+              ]
+            },
+            {
+              title: "共通操作｜検索・絞り込み・コメント",
+              tasks: ["全アプリ共通の基本操作です。"],
+              children: [
+                { title: "C-1 アプリ内検索を使う", tasks: ["画面右上の「アプリ内検索」から、登録されている情報を検索できます。", "会社名、担当者名、案件名、メールアドレスなど、入力されている情報をキーワードで検索できます。", "一部の文字だけでも検索可能です（例：「会社名」「各ID」「案件種別」など）。", "【コツ】スペース区切りで複数キーワードのAND検索ができます（例：「田中 コンサル」）。"], images: ["26_other_1.png", "26_other_2.png"] },
+                { title: "C-2 一覧の絞り込み・並び替えを使う", tasks: ["各アプリの一覧画面上部のじょうごアイコン（絞り込み）から、ステータス・担当者・日付などの条件でレコードを絞り込めます。", "列見出しの▲▼で並び替えができます（例：受注予定日の近い順、請求日の新しい順）。", "よく使う条件は一覧（ビュー）として保存されているものを左上の一覧切替から選択します。追加したい一覧があれば管理者へ依頼してください。"] },
+                { title: "C-3 コメント・変更履歴・通知を使う", tasks: ["各レコードの右側（スマホは下部）のコメント欄で、そのレコードに紐づくやり取りができます。@メンション（宛先指定）を付けると相手に通知が届きます。", "レコードの変更履歴から「いつ・誰が・どこを」変更したかを確認できます（入力ミスの調査に便利）。", "画面上部のベルアイコンで自分宛ての通知（メンション・担当割当など）を確認できます。通知は消化してゼロを保つ運用を推奨します。"] }
+              ]
+            }
+          ]
+        },
+        {
+          title: "営業管理（スプレッドシート）",
           tasks: [
-            '<a href="https://app.notta.ai/share/b2090faa-eb24-4a76-89ab-7e7194f2f029?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/11/02 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/f84669f7-f4fa-45d7-b5bc-aca8400c89fb?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/19 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/2967d85d-d353-4517-8061-618332640238?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/78b6d0d8-ddd0-46c4-ad9f-147ba977e648?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/28 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/5640a5d5-518a-4fe3-8779-97135fae2a74?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/21 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/9fbe0ac9-d71b-41c4-a29b-26dc15dd9381?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/07 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/bf0a296d-5a4f-43e6-9e14-7605ecc6fb6f?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/31 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/39820e4d-3359-4c8a-b37e-a273af7df5dd?lang=ja-JP&t=9143b4582855daed9ddea766475c7f28" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/24 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/47f86359-452b-48d6-9cd1-61f5dd283e8d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/17 定例MTG議事録</a>',
-            '<a href="https://tldv.io/app/meetings/6a5462b0fdd45e001302122e/" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/13 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/e8580101-3b73-43aa-9491-30b8cbc9522d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/06 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/89dba68f-aa60-4ff0-9ce6-fb910dbedaf2?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/29 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/c34bb00e-99f6-4c72-9177-a973173329a7?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/22 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/dc19485a-970b-438d-852d-368d44144307?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/15 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/df57e333-59da-484c-b5f4-ffad94813656?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/08 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/040a8b64-d312-46e3-9395-cf4ff6b9cff9?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/01 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/cbe2b588-ee79-4fce-ba4a-a3a480978263?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/25 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/5425f3ad-6a78-490d-a5ec-c9f8b48e43d5?lang=ja-JP&t=1f0c019acf69a59e1f0b737f968d4767" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/18 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/4229fb12-a6ce-4416-9d18-1a0ed07b0b94?lang=ja-JP&t=a1e883b3b108d536bcc9d629bf774e0e" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/11 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/ec62cc48-9003-46ce-a0de-dadc9e42f393?lang=ja-JP&t=5d86246c6cf97a8afe9307fbc3b36f5b" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/04 定例MTG議事録</a>'
-          ]
-        }
-      ]
-    },
-    {
-      title: "その他MTG議事録",
-      group: "MTG議事録",
-      tasks: [],
-      subsections: [
-        {
-          title: "2026年",
-          // 追加時は最新を一番上に
-          tasks: [
-            '<a href="https://app.notta.ai/share/a14c75e8-87ac-402f-9ab9-6ac8caa4cad1?lang=ja-JP&t=43cf91ab47f22277f4a560a3c92a61a8" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 AI秘書 成富さん&兵頭さん</a>',
-            '<a href="https://app.notta.ai/share/5916a6cd-0d52-44ad-ba6f-c4f743315f2c?lang=ja-JP&t=4584a1b1296431d8004b5fc0b25ba404" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/a7e43290-0d88-424d-8d89-13efe689386c?lang=ja-JP&t=713d8f60a65d96b8dbcdcb99aeb7c665" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/01ac44da-0971-44a5-9d18-7ffc3f5edebe?lang=ja-JP&t=0a8d534d816cce6f42301d4fc935d96c" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/1632bb1b-5227-4f9f-bb3e-41726b0c95a5?lang=ja-JP&t=eb7ecd42c13474745d208ce797958cb4" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE&展示会 れい＆ひろ＆ひさ</a>'
-          ]
-        }
-      ]
-    },
-    {
-      title: "営業管理（Kintone）",
-      group: "営業管理",
-      kintoneTabs: true,
-      mapImage: "kintone-eigyo-map.png",
-      topImage: "img/kt_02_space_top.png",
-      topMobileImages: ["kintone-overview_mobile_1.jpg", "kintone-overview_mobile_2.jpg", "kintone-overview_mobile_3.jpg"],
-      topPcTasks: [
-        "<strong style=\"color:#A21034;\">【このページの役割】</strong>ここは営業の“操作手順（Kintoneでの登録・管理のやり方）”です。業務の全体像・位置づけは『営業 ＞ 営業業務フロー』を参照してください。",
-        "<strong style=\"color:#A21034;\">【基本フロー（使う順番）】</strong>STEP1 リード獲得（Eight名刺連携 or 手動）→ STEP2 顧客化（アクションで顧客管理を新規作成）→ STEP3 案件登録 → STEP4 活動を記録 → STEP5 契約（freeeサイン）→ STEP6 請求 → STEP7 担当者・報酬の登録。全履歴は STEP8 顧客管理 に自動集約されます。迷ったらこの順番に戻ってください。",
-        "✅ アプリ仕様（必須項目・ルックアップ）の実機照合日：2026-07-14（全9アプリをkintone APIで実機照合済み）",
-        "税務キーパー営業管理とは、リード取得から案件・契約・請求までの一連の営業フローを一元管理するページです。各アプリ（リード管理・案件管理・活動管理・契約管理・請求管理・顧客管理・代理店管理）を通じて、営業活動全体の進捗を可視化・管理します。",
-        "画面左の赤枠は営業マニュアルとなっており、操作方法や運用ルールを確認することができます。画面右の赤枠は、Kintoneで使用するアプリ一覧となっており、各管理ページへ遷移することができます。",
-        "基本的な操作は、右側のアプリ一覧から各管理ページへ遷移して行います。"
-      ],
-      topMobileTasks: [
-        "<strong style=\"color:#A21034;\">【このページの役割】</strong>ここは営業の“操作手順（Kintoneでの登録・管理のやり方）”です。業務の全体像・位置づけは『営業 ＞ 営業業務フロー』を参照してください。",
-        "<strong style=\"color:#A21034;\">【基本フロー（使う順番）】</strong>STEP1 リード獲得（Eight名刺連携 or 手動）→ STEP2 顧客化（アクションで顧客管理を新規作成）→ STEP3 案件登録 → STEP4 活動を記録 → STEP5 契約（freeeサイン）→ STEP6 請求 → STEP7 担当者・報酬の登録。全履歴は STEP8 顧客管理 に自動集約されます。迷ったらこの順番に戻ってください。",
-        "✅ アプリ仕様（必須項目・ルックアップ）の実機照合日：2026-07-14（全9アプリをkintone APIで実機照合済み）",
-        "税務キーパー営業管理とは、リード取得から案件・契約・請求までの一連の営業フローを一元管理するページです。各アプリ（リード管理・案件管理・活動管理・契約管理・請求管理・顧客管理・代理店管理）を通じて、営業活動全体の進捗を可視化・管理します。",
-        "モバイル版では、左上のメニューから「スペース」を選択し、「税務キーパー＆TJ営業管理」へ遷移します。",
-        "画面上部の「内容」タブでは営業マニュアルを確認することができます。操作方法や運用ルールはここから参照してください。",
-        "「アプリ」タブを選択すると、Kintoneで使用する各アプリ一覧が表示され、リード管理・案件管理・活動管理・契約管理・請求管理などの各ページへ遷移できます。",
-        "基本的な操作は、「アプリ」タブから各管理ページへ遷移して行います。"
-      ],
-      tasks: [],
-      subsections: [
-        {
-          title: "STEP0｜はじめに（3分・用語とIDの流れ）",
-          tasks: ["<b>Kintoneが初めての人はここから。</b>用語5つと『IDの鎖』だけ理解すれば、あとは各STEPの手順どおりに進めます。"],
-          children: [
-            { title: "STEP0-1 用語とIDの流れ（これだけ読めば迷子にならない）", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：Kintone営業管理の全体像と「ID の鎖」を理解する（読むだけ）",
-                  "⏱ <b>工数目安</b>：3分",
-                  "Kintoneが初めての人は、操作を始める前にこのページだけ読んでください。",
-                  "入口はkintoneのポータルです。ログイン後、右のスペース一覧から<b>『税務キーパー＆TJ営業管理』</b>を開きます（画像①の赤枠）。",
-                ],
-                images: ["img/kt_01_portal.png"]
-              },
-              {
-                heading: "用語ミニ辞典（5つだけ）",
-                items: [
-                  "<b>リード</b>＝見込み客。名刺交換した・問い合わせが来た段階の相手（まだ商談していない）。",
-                  "<b>顧客</b>＝商談が始まった相手。リードを『昇格』させたもの。",
-                  "<b>案件</b>＝1つの商談・提案のこと。同じ顧客に複数の案件があってもOK（例：税務顧問と節税ショットで2案件）。",
-                  "<b>活動</b>＝商談・電話・メールなどの対応記録。",
-                  "<b>契約・請求</b>＝受注後の書類まわり。契約はfreeeサイン、請求は入金確認まで追跡します。",
-                ]
-              },
-              {
-                heading: "いちばん大事：IDの鎖",
-                items: [
-                  "このKintoneは <b>リードID → 顧客ID → 案件ID</b> という『IDの鎖』でデータがつながっています。",
-                  "リードを顧客化すると<b>顧客ID</b>が生まれ、顧客から案件を作ると<b>案件ID</b>が生まれます。活動・契約・請求はこのIDを選んで登録します。",
-                  "【ポイント】登録のとき『正しいIDを選ぶ』ことだけ守れば、データは自動で顧客管理に集まります。逆にIDを間違えると、別の会社の履歴に混ざります。IDは会社名とセットで必ず確認しましょう。",
-                ]
-              },
-              {
-                heading: "全STEPの工数一覧（1件あたりの目安）",
-                items: [
-                  "STEP1-1 Eight名刺連携：<b>ほぼ0分</b>（自動。同期確認のみ30秒）",
-                  "STEP1-2 リード手動登録：<b>2〜3分</b>",
-                  "STEP2-1 顧客化（アクション）：<b>1〜2分</b>",
-                  "STEP3-1 案件登録：<b>2〜3分</b>",
-                  "STEP4-1 活動記録：<b>1〜2分</b>（商談直後に書くのがコツ）",
-                  "STEP5-1 契約書申請〜締結：<b>5〜10分</b>（＋先方の押印待ち時間）",
-                  "STEP6-1 請求書申請：<b>2〜3分</b>（入金確認は月次でまとめて）",
-                  "STEP7-1 担当者・報酬登録：<b>3〜5分</b>",
-                  "リード獲得から請求まで、自分の入力作業は<b>合計20〜30分/1社</b>が目安です。",
-                ]
-              },
-              {
-                heading: "困ったときは",
-                items: [
-                  "どの画面にいるか分からなくなったら → ページ上部の<b>基本フロー</b>に戻る。",
-                  "レコードが見つからない → <b>共通操作 C-1 アプリ内検索</b>（会社名の一部でOK）。",
-                  "入力ミスに気づいた → レコードを開いて鉛筆アイコンで編集。誰が変更したかは<b>変更履歴</b>（C-3）に残るので怖がらなくて大丈夫。",
-                ]
-              }
-            ] }
-          ]
-        },
-        {
-          title: "STEP1｜リードを獲得する（①リード管理）",
-          tasks: ["すべての営業はここから始まります。見込み客（リード）を<b>Eight名刺連携</b>または<b>手動</b>で登録します。代理店からの紹介リードは、代理店IDを入力して紹介元を紐づけます（代理店の登録は下の『マスタ｜代理店管理』）。", "【営業窓口】新規の問い合わせと営業の連絡は <b>admin@zeimu-keeper.co.jp</b> を窓口にします（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"], image: "01_lead_management_overview.jpg", mobileImage: "01_lead_management_overview_mobile.jpg",
-          children: [
-            { title: "STEP1-1 Eight名刺連携で自動登録", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：名刺交換した相手が、自動でリード管理に入っている状態にする",
-                  "⏱ <b>工数目安</b>：自分の作業はほぼゼロ（同期確認のみ・30秒）",
-                  "📥 <b>始める前に用意するもの</b>：Eightアプリで名刺をスキャン済みであること",
-                ]
-              },
-              {
-                heading: "手順1　Eightで名刺をスキャンする",
-                items: [
-                  "名刺交換をしたら、<b>その日のうちに</b>Eightアプリで名刺を撮影します。ここまでやれば、あとは自動でKintoneに連携されます。",
-                ]
-              },
-              {
-                heading: "手順2　リード管理に入ったことを確認する",
-                items: [
-                  "Kintoneの「リード管理」を開き、相手が一覧に追加されているか確認します（画像①）。同期はメールアドレスをキーに定期的に実行されます。",
-                  "追加されたレコードを開き、Eightが埋めてくれない項目（流入経路・代理店IDなど）があれば補完します。",
-                ],
-                images: ["02_eight_card_registration.jpg"],
-                mobileImages: ["02_eight_card_registration_mobile.jpg"]
-              },
-              {
-                heading: "手順3　商談になりそうなら顧客化へ",
-                items: [
-                  "見込みがある相手は、レコード内の「顧客管理を新規作成する」ボタンから顧客化します（→ <b>STEP2</b> の手順へ）。",
-                ]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ リード一覧に相手の会社名・氏名が表示されている",
-                  "□ メールアドレスが入っている（同期のキーなので空はNG）",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるトラブル",
-                items: [
-                  "【トラブル：同期が0件になったら】リード管理アプリの設定変更が原因のことが多いです。① Eightが送らない項目を必須にした（例：流入経路）→ 必須を外すか初期値を設定 ② Eight連携項目（メールアドレス等）をルックアップのコピー先に指定した → 連携対象外になるため解除 ③ ルックアップ項目（代理店ID等）を必須にした → 解除。設定変更後は必ず『アプリを更新』を押し、同期履歴の件数が1以上になれば復旧です。",
-                  "【ポイント】Eight連携は一方向・メールアドレスをキーにした差分方式です。同期件数が回を追うごとに減っていくのは『新規の名刺だけが送られている』正常動作の場合があります。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（案件登録・営業アクション）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客担当者情報：姓・名・メールアドレス", "顧客基本情報：会社名・郵便番号・住所"], footnote: "※2026-07-14 kintone API照合済み。以前必須だった流入経路・リードステータス等は、Eight名刺連携との干渉（同期0件エラー）を防ぐため必須を解除しています。" } },
-            { title: "STEP1-2 手動で登録する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：名刺以外の経路（HP問い合わせ・紹介・SNS）の見込み客をリード管理に登録する",
-                  "⏱ <b>工数目安</b>：1件 2〜3分",
-                  "📥 <b>始める前に用意するもの</b>：相手の会社名・姓名・メールアドレス・住所（必須6項目のぶん）",
-                ]
-              },
-              {
-                heading: "手順1　リード管理で「＋」を押す",
-                items: [
-                  "リード管理を開き、右上の「＋」ボタンでレコードを新規作成します（画像①）。",
-                ],
-                images: ["img/kt_03_lead_list.png"],
-                mobileImages: ["03_manual_registration_mobile.jpg"]
-              },
-              {
-                heading: "手順2　必須6項目＋流入経路を入力する",
-                items: [
-                  "必須（＊）は6つ：<b>姓・名・メールアドレス・会社名・郵便番号・住所</b>（画像②・画像③）。",
-                  "【ポイント】流入経路は必須ではありませんが、後で『どこから来たリードが受注につながるか』を分析する要なので、<b>必ず入れる運用</b>にしています。",
-                  "代理店からの紹介の場合は<b>代理店ID</b>を入力して［取得］を押します（IDは『マスタ｜代理店管理』で確認）。",
-                ],
-                images: ["03_manual_registration_2.jpg", "03_manual_registration_3.jpg", "img/kt_05_lead_form_lower.png"]
-              },
-              {
-                heading: "手順3　保存する",
-                items: [
-                  "保存するとリードIDが自動発行されます（画像④）。これで登録完了。商談が始まったらSTEP2で顧客化します。",
-                ],
-                images: ["03_manual_registration_4.jpg"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ リードIDが発行されている",
-                  "□ 流入経路が入っている（分析用）",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【ミス】郵便番号・住所が分からず保存できない → 会社HPの会社概要ページで確認して埋めます（必須のため空欄では保存できません）。",
-                  "【ミス】同じ会社を二重登録 → 登録前に会社名でアプリ内検索（C-1）して重複がないか確認しましょう。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（案件登録・営業アクション）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客担当者情報：姓・名・メールアドレス", "顧客基本情報：会社名・郵便番号・住所"], footnote: "※2026-07-14 kintone API照合済み。以前必須だった流入経路・リードステータス等は、Eight名刺連携との干渉（同期0件エラー）を防ぐため必須を解除しています。" } }
-          ]
-        },
-        {
-          title: "STEP2｜リードを顧客化する（⑥顧客管理）",
-          tasks: ["商談が始まったらリードを<b>顧客</b>に昇格させます。ここで発行される<b>顧客IDが、以降の案件・契約・請求すべての親</b>になります。"],
-          children: [
-            { title: "STEP2-1 アクション『顧客管理を新規作成する』で顧客化", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：リードを顧客に昇格させ、<b>顧客ID（以降すべての親）</b>を発行する",
-                  "⏱ <b>工数目安</b>：1件 1〜2分",
-                  "📥 <b>始める前に用意するもの</b>：対象のリードレコード（STEP1で登録済み）",
-                ]
-              },
-              {
-                heading: "手順1　リードのレコードから専用ボタンを押す",
-                items: [
-                  "リードのレコードを開き、<b>「顧客管理を新規作成する」</b>ボタンをタップします（画像①）。リードの情報（会社名・氏名→代表者名など）が自動で転記された顧客レコードが開きます。",
-                  "【ポイント】リード→顧客の引き継ぎは、ルックアップではなくこの『アクション』を使う設計です。ルックアップは取得ボタンの押し忘れが起きやすいのに対し、アクションはボタン1回で全フィールドをまとめて転記できます。",
-                ],
-                images: ["img/kt_06_lead_record_action.png"],
-                mobileImages: ["04_add_contact_mobile.png"]
-              },
-              {
-                heading: "手順2　顧客の必須4項目を入力する",
-                items: [
-                  "転記されなかった項目を入力します。必須（＊）は<b>業種・売上レンジ・決算月・顧客ステータス</b>の4つ（画像②・画像③）。",
-                  "決算月は後の提案タイミング（節税など）に直結する重要項目です。不明なら商談で必ず聞きましょう。",
-                ],
-                images: ["04_add_contact_2.png", "04_add_contact_3.png"]
-              },
-              {
-                heading: "手順3　保存して顧客IDを確認する",
-                items: [
-                  "保存すると<b>顧客ID</b>が発行されます（画像④）。この顧客IDが案件・契約・請求すべての親になります。続けて「案件を登録する」からSTEP3へ進めます。",
-                ],
-                images: ["04_add_contact_4.png"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 顧客IDが発行されている",
-                  "□ リードIDが顧客レコードに入っている（履歴がつながる）",
-                  "□ 必須4項目（業種・売上レンジ・決算月・顧客ステータス）が入っている",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【注意】アクションは『ボタンを押した時点のコピー』です。後からリード側の情報を修正しても、作成済みの顧客レコードには自動反映されません（顧客側も手で修正してください）。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（案件・契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["業種", "売上レンジ", "決算月", "顧客ステータス"], footnote: "※2026-07-14 kintone API照合済み（記載どおり）。" } }
-          ]
-        },
-        {
-          title: "STEP3｜案件を登録する（②案件管理）",
-          tasks: ["顧客に対する商談・提案を<b>案件</b>として登録します。商談・案件管理の中心となるアプリで、活動・契約・請求と相互に連携します。"], images: ["07_deal_to_billing_overview.jpg", "06_register_deal_1.png"], mobileImage: "07_deal_to_billing_overview_mobile.jpg",
-          children: [
-            { title: "STEP3-1 顧客IDから案件を登録する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：商談・提案を案件として登録し、<b>案件ID</b>を発行する",
-                  "⏱ <b>工数目安</b>：1件 2〜3分",
-                  "📥 <b>始める前に用意するもの</b>：顧客ID（STEP2で発行済み）・提案する商材が決まっていること",
-                ]
-              },
-              {
-                heading: "手順1　「案件管理を登録する」を開く",
-                items: [
-                  "顧客レコードの「案件を登録する」から、または案件管理アプリの「＋」から新規作成します（画像①）。",
-                  "<b>顧客ID</b>を選択します。会社名とIDが一致しているか必ず確認（IDの鎖のいちばん大事なポイント）。",
-                ],
-                images: ["img/kt_07_deal_form_top.png"],
-                mobileImages: ["06_register_deal_mobile.png"]
-              },
-              {
-                heading: "手順2　必須3項目＋営業管理用の項目を入力する",
-                items: [
-                  "必須（＊）は<b>顧客ID・案件ステータス・提案商材</b>の3つ（画像①）。",
-                  "【ポイント】必須ではありませんが、<b>受注確度・受注予定日・次回アクション予定日</b>を入れると、営業会議の一覧・パイプライン管理でそのまま使えます。空のままだと『追えない案件』になります。",
-                ],
-                images: ["img/kt_08_deal_form_mid.png"]
-              },
-              {
-                heading: "手順3　保存して案件IDを確認する",
-                items: [
-                  "保存すると<b>案件ID</b>が発行され、顧客管理の見込案件一覧にも自動反映されます（画像④）。以降の活動（STEP4）・契約（STEP5）・請求（STEP6）はこの案件IDに紐づけます。",
-                ],
-                images: ["06_register_deal_5.png", "img/kt_09_deal_form_memo_refs.png"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 案件IDが発行されている",
-                  "□ 顧客管理の『見込案件一覧』にこの案件が表示されている",
-                  "□ 受注確度・受注予定日が入っている（推奨）",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【ミス】同じ商談を2案件作ってしまう → 登録前に顧客レコードの見込案件一覧を確認。",
-                  "【ミス】失注時に放置 → 案件ステータスを『失注』にし、失注理由を入れて閉じます（分析に使います）。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客ID", "案件ステータス", "提案商材"], footnote: "※2026-07-14 kintone API照合済み。以前記載の『顧客課題』フィールドは現在存在せず、案件種別①は必須ではありません。" } }
-          ]
-        },
-        {
-          title: "STEP4｜活動を記録する（③活動管理）",
-          tasks: ["商談・電話・メールなどの対応履歴を記録します。記録した活動は案件と顧客の両方に自動反映され、引き継ぎ・振り返りの土台になります。"], image: "10_register_activity_step1.png", mobileImage: "10_register_activity_step1_mobile.png",
-          children: [
-            { title: "STEP4-1 商談・対応を記録する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：商談・電話・メールの対応履歴を案件に紐づけて残す",
-                  "⏱ <b>工数目安</b>：1件 1〜2分（<b>商談直後</b>に書くのがコツ。翌日は忘れます）",
-                  "📥 <b>始める前に用意するもの</b>：案件ID（STEP3で発行済み）",
-                ]
-              },
-              {
-                heading: "手順1　「活動を登録する」を開き案件IDを選ぶ",
-                items: [
-                  "案件レコードの<b>「活動を登録する」</b>ボタンをタップし（画像①の赤枠）、対象の<b>案件ID</b>を選択します（画像②）。",
-                ],
-                images: ["img/kt_10_deal_record_actions.png", "11_register_activity_step2_1.png"],
-                mobileImages: ["img/kt_10_deal_record_actions.png", "11_register_activity_step2_mobile.png"]
-              },
-              {
-                heading: "手順2　対応内容を入力して保存する",
-                items: [
-                  "対応日・対応種別（対面／オンライン／電話／メール）・対応内容・対応結果（検討中／保留／受注／NG）を入力して保存します（画像②）。",
-                  "保存すると案件と顧客の両方の活動履歴一覧に自動反映されます。",
-                  "【ポイント】対応内容は『次の担当者が読んでも状況が分かる』レベルで書きます：相手の反応・宿題・次アクションの3点セット。",
-                ],
-                images: ["11_register_activity_step2_2.png"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 顧客管理の『活動履歴一覧』に今日の記録が表示されている",
-                  "□ 対応結果が入っている",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【ミス】活動を溜めて週末にまとめ書き → 内容が薄くなり引き継ぎに使えません。1件2分・商談直後を徹底。",
-                ]
-              }
-            ] }
-          ]
-        },
-        {
-          title: "STEP5｜契約する（④契約管理・freeeサイン）",
-          tasks: ["受注が決まったら契約書を申請し、freeeサインで締結します。契約内容・契約期間を登録し、請求管理へつなぎます。"], image: "12_contract_apply_step1.png", mobileImage: "12_contract_apply_step1_mobile.png",
-          children: [
-            { title: "STEP5-1 契約書の申請〜freeeサイン締結", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：受注した案件の契約書を申請し、freeeサインで締結、締結済み契約書を保管する",
-                  "⏱ <b>工数目安</b>：申請 5〜10分（＋先方の押印待ち。電子なら当日〜数日）",
-                  "📥 <b>始める前に用意するもの</b>：顧客ID・案件ID・契約条件（金額・期間）が確定していること",
-                ]
-              },
-              {
-                heading: "手順1　契約情報を登録する",
-                items: [
-                  "「契約書を申請する」をタップし、<b>顧客ID</b>を選択します（画像①）。",
-                  "契約ステータス・締結日（予定）・契約開始日／終了日・契約条件を入力して保存します（画像②）。",
-                  "保存後、案件管理・顧客管理の契約管理一覧へ自動反映されます。",
-                ],
-                images: ["img/kt_12_contract_form.png", "13_contract_apply_step2_2.png"]
-              },
-              {
-                heading: "手順2　freeeサインで締結する",
-                items: [
-                  "押印方式が『電子』の場合はfreeeサインで契約書を送付・締結します。",
-                ]
-              },
-              {
-                heading: "手順3　締結後の対応（契約書の保管）",
-                items: [
-                  "freeeサインで締結が完了したら、契約書PDFをダウンロードします。",
-                  "<b>締結日</b>を確定値に更新し、契約書1〜4の添付欄へアップロードします（画像①）。契約書が複数ある場合は種類ごとに分けて添付します。",
-                  "契約ステータスを『契約締結済』に更新します。",
-                ],
-                images: ["img/kt_13_contract_form_lower.png", "13_contract_apply_step2_3.png"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 契約ステータスが『契約締結済』になっている",
-                  "□ 締結日が入っている（必須）",
-                  "□ 契約書PDFが添付されている",
-                  "□ 続けてSTEP6（請求）とSTEP7（担当者・報酬）へ",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【ミス】締結完了後にPDF添付を忘れる → 後から契約内容を確認できるのはこの添付だけです。締結日入力とセットで習慣化。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や次の工程（請求管理）へ進むことができません。", itemsLabel: "必須項目は以下の通りです：", items: ["契約ステータス", "締結日", "顧客ID"], footnote: "※2026-07-14 kintone API照合済み。締結日・顧客IDが必須になり、案件種別①は必須ではなくなりました。" } }
-          ]
-        },
-        {
-          title: "STEP6｜請求する（⑤請求管理）",
-          tasks: ["契約に基づき請求書を申請し、入金までを管理します。請求ステータス・入金ステータス・督促の状況をこのアプリで追跡します。", "【送付元】請求書は必ず <b>invoice@zeimu-keeper.co.jp</b> から送付します（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"], image: "14_invoice_apply_step1.png", mobileImage: "14_invoice_apply_step1_mobile.png",
-          children: [
-            { title: "STEP6-1 請求書の申請〜入金確認", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：契約に基づき請求を登録し、入金完了まで追跡する",
-                  "⏱ <b>工数目安</b>：申請 1件 2〜3分。入金確認は月次でまとめて（月末〜月初）",
-                  "📥 <b>始める前に用意するもの</b>：顧客ID・請求金額・入金方法・支払期限",
-                ]
-              },
-              {
-                heading: "手順1　「請求書を申請する」を開き顧客IDを選ぶ",
-                items: [
-                  "「請求書を申請する」をタップし、<b>顧客ID</b>を選択します（画像①）。",
-                ],
-                images: ["15_invoice_apply_step2_1.png"],
-                mobileImages: ["15_invoice_apply_step2_mobile.png"]
-              },
-              {
-                heading: "手順2　請求情報を入力して保存する",
-                items: [
-                  "請求日・請求金額・入金方法（銀行振込／口座振替／カード等）・支払期限を入力します（画像②）。消費税・税込請求額は自動計算されます。",
-                  "必須（＊）は<b>請求書発行（発行済／未発行）・督促要否・顧客ID</b>の3つです（画像③）。",
-                  "保存すると案件管理・顧客管理の請求管理一覧に自動反映されます。",
-                ],
-                images: ["15_invoice_apply_step2_2.png", "15_invoice_apply_step2_3.png"]
-              },
-              {
-                heading: "手順3　入金を確認して更新する（月次）",
-                items: [
-                  "入金があったら<b>入金日・入金金額・入金ステータス（入金完了）</b>を更新します。",
-                  "支払期限を過ぎても未入金の場合は、督促ステータス（1回目督促→2回目督促→解消）で対応状況を管理します。",
-                ]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 請求ステータスと入金ステータスが実態と一致している",
-                  "□ 期限超過の未入金に督促ステータスが付いている",
-                ]
-              },
-              {
-                heading: "⚠️ よくあるミス",
-                items: [
-                  "【ミス】入金ステータスの放置 → 月次の入金確認で必ず棚卸しします。",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や請求処理を進めることができません。", itemsLabel: "必須項目は以下の通りです：", items: ["請求書発行（発行済／未発行）", "督促要否", "顧客ID"], footnote: "※2026-07-14 kintone API照合済み。顧客IDが必須項目に追加されています。" } }
-          ]
-        },
-        {
-          title: "STEP7｜担当者・報酬を登録する（⑧TJ担当者管理）",
-          tasks: ["契約が決まったら、TJ側の担当者と報酬（顧問料・記帳代行料・決算申告料）を登録します。担当割当と売上配分の計算根拠になります。", "【決算書のやり取り】決算書の送付と受け取りは必ず <b>kessan@zeimu-keeper.co.jp</b> で行います（アドレスの使い分けは『ツール管理 ＞ メールアドレス一覧（必読）』）。"],
-          children: [
-            { title: "STEP7-1 担当者・報酬を登録する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：契約済み顧問先のTJ側担当者と報酬（顧問料・記帳代行料・決算申告料）を登録する",
-                  "⏱ <b>工数目安</b>：1件 3〜5分",
-                  "📥 <b>始める前に用意するもの</b>：顧客ID・契約条件（報酬額・担当の割り振り）",
-                ]
-              },
-              {
-                heading: "手順1　顧客IDと基本情報を入力する",
-                items: [
-                  "TJ担当者管理アプリで「＋」から新規作成し、<b>顧客ID（必須）</b>と会社名・案件IDを入力します（画像①）。",
-                  "<b>流入経路（必須）</b>を選択します（担当者名・HP・SNS・広告・その他）。",
-                ],
-                images: ["img/kt_16_tj_form_top.png"]
-              },
-              {
-                heading: "手順2　担当者と配分を設定する",
-                items: [
-                  "主担当者・副担当者を選択します。",
-                  "副担当者がいる場合は<b>副担当者配分（％）</b>と<b>配分対象</b>（顧問料／記帳代行料／顧問料＋記帳代行料）を設定します。売上配分の計算根拠になります。",
-                ]
-              },
-              {
-                heading: "手順3　報酬情報を入力する",
-                items: [
-                  "顧問料（月額）・記帳代行料（月額）・決算申告料を入力します。<b>年間顧問料は自動計算</b>されます（画像①）。",
-                  "案件種別（確定申告／記帳代行／決算申告）・顧問種別・決算月・決算書確認者を設定します。",
-                ],
-                images: ["img/kt_17_tj_form_fees.png"]
-              },
-              {
-                heading: "手順4　関与日を入力する",
-                items: [
-                  "関与日（関与開始日）を入力します。解約・契約終了の際は<b>関与終了日</b>を入れて履歴として残します（レコードは削除しない）。",
-                ]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 顧問料・配分が契約書の条件と一致している",
-                  "□ 年間顧問料の自動計算値が想定どおり",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。", itemsLabel: "必須項目は以下の通りです：", items: ["顧客ID", "流入経路"], footnote: "※2026-07-14 kintone API照合済み。" } }
-          ]
-        },
-        {
-          title: "STEP8｜顧客管理で全体を見る（⑥顧客管理＝最終集約）",
-          tasks: ["STEP1〜7で登録した情報は、<b>すべて顧客IDに紐づいて顧客管理に集約</b>されます。顧客レコードを開けば、その顧客の全履歴（案件・活動・契約・請求）を一望できます。"], images: ["customer-management_1.png", "04_add_contact_1.png"],
-          children: [
-            { title: "STEP8-1 関連レコード一覧で全履歴を確認する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：1つの顧客について、案件・活動・契約・請求の全履歴を1画面で把握する",
-                  "⏱ <b>工数目安</b>：閲覧のみ（登録作業なし）。商談前・引き継ぎ・顧問先対応の前に開く習慣を",
-                ]
-              },
-              {
-                heading: "手順1　顧客管理でレコードを開く",
-                items: [
-                  "顧客管理アプリで対象の会社を開きます（会社名でアプリ内検索が早い）。",
-                  "レコード下部に<b>見込案件一覧・活動履歴一覧・契約管理一覧・請求管理一覧</b>が自動表示されます（画像①・画像②）。これがSTEP1〜7で登録してきた情報の最終集約です。",
-                ],
-                images: ["img/kt_14_customer_related_records.png", "img/kt_15_customer_all_refs.png"]
-              },
-              {
-                heading: "手順2　各一覧からドリルダウンする",
-                items: [
-                  "各一覧の行をクリックすると、該当の案件・活動・契約・請求レコードへ移動できます。",
-                  "【ポイント】『この会社、今どういう状態だっけ？』と思ったら、各アプリを別々に探すのではなく<b>まず顧客レコードを開く</b>。それがこの設計の使い方です。",
-                ]
-              },
-              {
-                heading: "✅ 完了チェック（データが健全な状態）",
-                items: [
-                  "□ 一覧に想定どおりの案件・契約・請求が並んでいる（並んでいなければIDの紐づけミス）",
-                  "□ 顧客ステータスが実態（商談中／契約済など）と一致している",
-                ]
-              }
-            ], notice: { title: "必須項目について", body: "赤い「＊」が付いている項目は必須入力項目です。入力漏れがある場合、保存や各管理（案件・契約・請求）との連携が正しく行われません。また、これらの項目は営業分析および管理精度に直結する基盤データとなるため、正確に入力することを徹底してください。", itemsLabel: "必須項目は以下の通りです：", items: ["業種", "売上レンジ", "決算月", "顧客ステータス"], footnote: "※2026-07-14 kintone API照合済み（記載どおり）。" } }
-          ]
-        },
-        {
-          title: "マスタ｜代理店管理（⑦・紹介元）",
-          tasks: ["紹介元となる代理店のマスタです。代理店IDをリード・案件に入力すると、代理店ごとの紹介実績・進捗を一覧で確認できます。"], image: "agency-management_1.png",
-          children: [
-            { title: "M-1 代理店を登録する", phases: [
-              {
-                heading: "このページでやること",
-                items: [
-                  "🎯 <b>ゴール</b>：紹介元となる代理店をマスタ登録し、代理店IDを発行する",
-                  "⏱ <b>工数目安</b>：1件 3分（新規代理店の契約時のみ）",
-                ]
-              },
-              {
-                heading: "手順1　代理店情報を入力する",
-                items: [
-                  "代理店管理アプリで「＋」から、代理店名・担当者・連絡先・契約締結日を入力し保存します（画像①）。保存すると<b>代理店ID</b>が自動発行されます。",
-                ],
-                images: ["agency-management_2.png"]
-              },
-              {
-                heading: "手順2　リード・案件に代理店IDを入力して紐づける",
-                items: [
-                  "この代理店からの紹介リード・案件には、登録時に<b>代理店ID</b>を入力し［取得］を押して紐づけます（ルックアップ）。",
-                  "代理店レコード下部の『代理店リード一覧』『代理店案件一覧』で、代理店ごとの紹介実績・進捗を一覧確認できます（画像②）。",
-                ],
-                images: ["agency-management_3.png"]
-              },
-              {
-                heading: "✅ 完了チェック",
-                items: [
-                  "□ 代理店IDが発行されている",
-                  "□ 紹介案件が代理店レコードの一覧に表示されている",
-                ]
-              }
-            ], displaySpec: { title: "代理店リード・案件一覧について", description: "代理店管理アプリでは、代理店IDをもとに関連する情報が自動反映されます。", items: [ { id: "代理店リード一覧", source: "リード管理", fields: ["会社名", "代表者", "流入経路", "リードステータス", "次回アクション予定日"] }, { id: "代理店案件一覧", source: "案件管理", fields: ["会社名", "案件種別①", "案件種別②", "案件ステータス", "次回アクション予定日", "次回アクション内容"] } ] } }
-          ]
-        },
-        {
-          title: "共通操作｜検索・絞り込み・コメント",
-          tasks: ["全アプリ共通の基本操作です。"],
-          children: [
-            { title: "C-1 アプリ内検索を使う", tasks: ["画面右上の「アプリ内検索」から、登録されている情報を検索できます。", "会社名、担当者名、案件名、メールアドレスなど、入力されている情報をキーワードで検索できます。", "一部の文字だけでも検索可能です（例：「会社名」「各ID」「案件種別」など）。", "【コツ】スペース区切りで複数キーワードのAND検索ができます（例：「田中 コンサル」）。"], images: ["26_other_1.png", "26_other_2.png"] },
-            { title: "C-2 一覧の絞り込み・並び替えを使う", tasks: ["各アプリの一覧画面上部のじょうごアイコン（絞り込み）から、ステータス・担当者・日付などの条件でレコードを絞り込めます。", "列見出しの▲▼で並び替えができます（例：受注予定日の近い順、請求日の新しい順）。", "よく使う条件は一覧（ビュー）として保存されているものを左上の一覧切替から選択します。追加したい一覧があれば管理者へ依頼してください。"] },
-            { title: "C-3 コメント・変更履歴・通知を使う", tasks: ["各レコードの右側（スマホは下部）のコメント欄で、そのレコードに紐づくやり取りができます。@メンション（宛先指定）を付けると相手に通知が届きます。", "レコードの変更履歴から「いつ・誰が・どこを」変更したかを確認できます（入力ミスの調査に便利）。", "画面上部のベルアイコンで自分宛ての通知（メンション・担当割当など）を確認できます。通知は消化してゼロを保つ運用を推奨します。"] }
-          ]
-        }
-      ]
-    },
-    {
-      title: "営業管理（スプレッドシート）",
-      group: "営業管理",
-      tasks: [
-        "<strong style=\"color:#A21034;\">【このページの役割】</strong>営業担当ごとの案件と、代理店の紹介実績・紹介料をまとめて管理するスプレッドシート「営業・代理店管理(3期目)」の使い方です。",
-        "<strong style=\"color:#A21034;\">【開く】</strong><a href=\"https://docs.google.com/spreadsheets/d/1vP_sCuc_tH132xdTPKyDHY_BqpXVt_ggMviaOaAr6qE/edit\" target=\"_blank\" rel=\"noopener\" style=\"color:#A21034;text-decoration:underline;font-weight:500;\">📊 営業・代理店管理(3期目)を開く</a>",
-        "<strong style=\"color:#A21034;\">【基本ルール】</strong>入力するのは「自分の名前のタブ」と「代理店管理」だけ。見出しがグレーの列は自動で計算されるので、入力したり消したりしない。"
-      ],
-      subsections: [
-        {
-          title: "1. シートの構成",
-          tasks: [
-            "【主な業務】",
-            "担当者ごとのタブ（例：自分の名前）：自分の案件を入力する場所",
-            "案件一覧：全員分の案件を自動で集計（見る専用。右端の「区分」で絞り込める）",
-            "代理店管理：代理店ごとの紹介実績・紹介料を管理",
-            "代理店ランキング：受注金額の順位と、月ごとの順位の推移（自動）",
-            "代理店明細一覧：各代理店の明細ファイルから自動で作成（入力しない）",
-            "選択肢一覧：プルダウンの選択肢（担当者・提案商材・進捗・アポ方法・支払い状況・稼働ステータス・決算月・紹介元代理店など）",
-            "【注意点】",
-            "見出しがグレーの列（社内担当・決算まで・状況・紹介料明細など）は自動。数式が入っているので上書きしない"
-          ]
-        },
-        {
-          title: "2. 案件を登録する（自分のタブ）",
-          tasks: [
-            "【主な操作】",
-            "自分の名前のタブを開き、空いている行に入力する",
-            "案件ID（D-0000001 の形式）を入力",
-            "会社名・役職・先方担当者名を入力（会社名を入れると「社内担当」に自分の名前が自動で入る）",
-            "紹介元代理店をプルダウンから選ぶ（代理店経由でなければ「なし」）",
-            "決算月を数字（1〜12）で入力 →「決算まで」に残り月数が自動で出る",
-            "提案商材を入力",
-            "進捗をプルダウンから選ぶ：アポ調整 → 商談 → 提案 → クロージング → 受注／失注／保留"
-          ]
-        },
-        {
-          title: "3. 営業の動きを記録する",
-          tasks: [
-            "【主な操作】",
-            "動いたら「最終アクション日」「最終アクション内容」を更新",
-            "次の予定を「次回アクション日」「次回アクション内容」に入れる",
-            "アポ方法をプルダウンから選ぶ（電話・オンライン・訪問・メール・その他）",
-            "「状況」は自動：次回アクション日が空＝アポなし／今週＝今週アポ／過ぎている＝期限切れ（受注・失注・保留は「-」）",
-            "【注意点】",
-            "「アポなし」「期限切れ」が出ている案件は、次回アクション日を入れ直す",
-            "失注したときは、最終アクション内容に理由を書いておく"
-          ]
-        },
-        {
-          title: "4. タブ上の集計の見方",
-          tasks: [
-            "【主な業務】",
-            "営業進行中：受注・失注・保留以外の案件数",
-            "今週アポ／アポなし／期限切れ：「状況」の件数",
-            "決算間近：決算まで2ヶ月以内の案件数（今月・1ヶ月・2ヶ月）",
-            "受注件数・受注金額：進捗が「受注」の件数と金額の合計"
-          ]
-        },
-        {
-          title: "5. 受注したとき（紹介料）",
-          tasks: [
-            "【主な操作】",
-            "進捗を「受注」にする",
-            "「代理店 受注・紹介料」欄に受注金額・受注日・紹介料を入力",
-            "紹介料を支払ったら「支払い状況」を 未 → 済 にする",
-            "「紹介料明細」の「開く」から、その代理店の明細ファイルを確認できる（自動）",
-            "社内担当者の受注・紹介料は、右隣の「担当者 受注・紹介料」欄に同じ形で入力",
-            "【関連業務】",
-            "支払いのタイミング →『報酬・精算 ＞ 月次精算フロー』"
-          ]
-        },
-        {
-          title: "6. 代理店を管理する（代理店管理タブ）",
-          tasks: [
-            "【主な操作】",
-            "代理店ID（P-0000001 の形式）・社内担当・代理店名・先方担当者名を入力",
-            "稼働ステータスをプルダウンから選ぶ（稼働中・休止・停止）",
-            "最終／次回アクションの日付と内容、アポ方法を記録（状況は自動）",
-            "紹介件数・進行中件数・受注件数・受注金額・紹介料（発生額・支払済・未払）・次の支払期日は自動で集計",
-            "【注意点】",
-            "新しい代理店は「選択肢一覧」の「紹介元代理店」にも追加する（追加しないと案件のプルダウンに出てこない）"
+            "<strong style=\"color:#A21034;\">【このページの役割】</strong>営業担当ごとの案件と、代理店の紹介実績・紹介料をまとめて管理するスプレッドシート「営業・代理店管理(3期目)」の使い方です。",
+            "<strong style=\"color:#A21034;\">【開く】</strong><a href=\"https://docs.google.com/spreadsheets/d/1vP_sCuc_tH132xdTPKyDHY_BqpXVt_ggMviaOaAr6qE/edit\" target=\"_blank\" rel=\"noopener\" style=\"color:#A21034;text-decoration:underline;font-weight:500;\">📊 営業・代理店管理(3期目)を開く</a>",
+            "<strong style=\"color:#A21034;\">【基本ルール】</strong>入力するのは「自分の名前のタブ」と「代理店管理」だけ。見出しがグレーの列は自動で計算されるので、入力したり消したりしない。"
+          ],
+          subsections: [
+            {
+              title: "1. シートの構成",
+              tasks: [
+                "【主な業務】",
+                "担当者ごとのタブ（例：自分の名前）：自分の案件を入力する場所",
+                "案件一覧：全員分の案件を自動で集計（見る専用。右端の「区分」で絞り込める）",
+                "代理店管理：代理店ごとの紹介実績・紹介料を管理",
+                "代理店ランキング：受注金額の順位と、月ごとの順位の推移（自動）",
+                "代理店明細一覧：各代理店の明細ファイルから自動で作成（入力しない）",
+                "選択肢一覧：プルダウンの選択肢（担当者・提案商材・進捗・アポ方法・支払い状況・稼働ステータス・決算月・紹介元代理店など）",
+                "【注意点】",
+                "見出しがグレーの列（社内担当・決算まで・状況・紹介料明細など）は自動。数式が入っているので上書きしない"
+              ]
+            },
+            {
+              title: "2. 案件を登録する（自分のタブ）",
+              tasks: [
+                "【主な操作】",
+                "自分の名前のタブを開き、空いている行に入力する",
+                "案件ID（D-0000001 の形式）を入力",
+                "会社名・役職・先方担当者名を入力（会社名を入れると「社内担当」に自分の名前が自動で入る）",
+                "紹介元代理店をプルダウンから選ぶ（代理店経由でなければ「なし」）",
+                "決算月を数字（1〜12）で入力 →「決算まで」に残り月数が自動で出る",
+                "提案商材を入力",
+                "進捗をプルダウンから選ぶ：アポ調整 → 商談 → 提案 → クロージング → 受注／失注／保留"
+              ]
+            },
+            {
+              title: "3. 営業の動きを記録する",
+              tasks: [
+                "【主な操作】",
+                "動いたら「最終アクション日」「最終アクション内容」を更新",
+                "次の予定を「次回アクション日」「次回アクション内容」に入れる",
+                "アポ方法をプルダウンから選ぶ（電話・オンライン・訪問・メール・その他）",
+                "「状況」は自動：次回アクション日が空＝アポなし／今週＝今週アポ／過ぎている＝期限切れ（受注・失注・保留は「-」）",
+                "【注意点】",
+                "「アポなし」「期限切れ」が出ている案件は、次回アクション日を入れ直す",
+                "失注したときは、最終アクション内容に理由を書いておく"
+              ]
+            },
+            {
+              title: "4. タブ上の集計の見方",
+              tasks: [
+                "【主な業務】",
+                "営業進行中：受注・失注・保留以外の案件数",
+                "今週アポ／アポなし／期限切れ：「状況」の件数",
+                "決算間近：決算まで2ヶ月以内の案件数（今月・1ヶ月・2ヶ月）",
+                "受注件数・受注金額：進捗が「受注」の件数と金額の合計"
+              ]
+            },
+            {
+              title: "5. 受注したとき（紹介料）",
+              tasks: [
+                "【主な操作】",
+                "進捗を「受注」にする",
+                "「代理店 受注・紹介料」欄に受注金額・受注日・紹介料を入力",
+                "紹介料を支払ったら「支払い状況」を 未 → 済 にする",
+                "「紹介料明細」の「開く」から、その代理店の明細ファイルを確認できる（自動）",
+                "社内担当者の受注・紹介料は、右隣の「担当者 受注・紹介料」欄に同じ形で入力",
+                "【関連業務】",
+                "支払いのタイミング →『報酬・精算 ＞ 月次精算フロー』"
+              ]
+            },
+            {
+              title: "6. 代理店を管理する（代理店管理タブ）",
+              tasks: [
+                "【主な操作】",
+                "代理店ID（P-0000001 の形式）・社内担当・代理店名・先方担当者名を入力",
+                "稼働ステータスをプルダウンから選ぶ（稼働中・休止・停止）",
+                "最終／次回アクションの日付と内容、アポ方法を記録（状況は自動）",
+                "紹介件数・進行中件数・受注件数・受注金額・紹介料（発生額・支払済・未払）・次の支払期日は自動で集計",
+                "【注意点】",
+                "新しい代理店は「選択肢一覧」の「紹介元代理店」にも追加する（追加しないと案件のプルダウンに出てこない）"
+              ]
+            }
           ]
         }
       ]
@@ -2185,6 +2184,14 @@ function shotsHtml(node, keyPrefix, kintone) {
 // 1つの項目（節）の中身
 function nodeBody(node, keyPrefix, kintone) {
   let h = "";
+  if (node.kintoneTabs) {
+    // Kintone の全体図・トップ画面の説明（セクションの中の項目として置いた場合）
+    if (node.mapImage) {
+      _lbSrcs[keyPrefix + "_map"] = node.mapImage;
+      h += `<figure class="os-figure"><div class="shot"><img alt="${escAttr(node.title)}全体図" loading="lazy" src="${node.mapImage}" class="section-img" style="max-width:1000px" onclick="openLightbox('${keyPrefix}_map')"></div><figcaption>${node.title}の全体図（クリックで拡大）</figcaption></figure>`;
+    }
+    h += kintoneTopHtml(node);
+  }
   if (node.phases) {
     h += renderPhases(node.phases, node.title, node.notice, keyPrefix, kintone);
   } else {
@@ -2215,6 +2222,7 @@ function accId(path) { return `acc-${currentSecIdx}-${path.join("-")}`; }
 function renderAcc(node, path, level, kintone, openByDefault) {
   const id = accId(path);
   const kids = kidsOf(node);
+  kintone = kintone || !!node.kintoneTabs;
   const keyPrefix = `k_${currentCat.id}_${currentSecIdx}_${path.join("_")}`;
   const body = nodeBody(node, keyPrefix, kintone) +
     (kids.length ? `<div class="acc-sublist">${kids.map((k, i) => renderAcc(k, path.concat(i), level + 1, kintone, false)).join("")}</div>` : "");
@@ -2269,17 +2277,8 @@ function buildNav() {
   nav.innerHTML = cats.map((cat, ci) => {
     const isCur = !searchQuery && cat.id === currentCat.id;
     const exp = expandedCats.has(cat.id);
-    const secBtn = (s, si) => `<li><button type="button" class="sec-item${isCur && currentSecIdx === si ? " active" : ""}" onclick="go('${cat.id}/${si}')">${s.title}</button></li>`;
-    const secs = groupSections(cat).map(g => {
-      if (!g.group) return secBtn(g.items[0].s, g.items[0].si);
-      const key = `${cat.id}:${g.group}`;
-      const hasActive = isCur && g.items.some(x => x.si === currentSecIdx);
-      const open = expandedGroups.has(key);
-      return `<li>
-        <button type="button" class="sec-item grp-item${open ? " expanded" : ""}${hasActive ? " has-active" : ""}" aria-expanded="${open}" onclick="toggleGroupNav('${key}')"><span>${g.group}</span><span class="grp-arrow">▶</span></button>
-        <ul class="grp-list${open ? " show" : ""}">${g.items.map(x => secBtn(x.s, x.si)).join("")}</ul>
-      </li>`;
-    }).join("");
+    const secs = cat.sections.map((s, si) =>
+      `<li><button type="button" class="sec-item${isCur && currentSecIdx === si ? " active" : ""}" onclick="go('${cat.id}/${si}')">${s.title}</button></li>`).join("");
     return `<li>
       <button type="button" class="cat-item${isCur ? " is-current" : ""}${exp ? " expanded" : ""}" onclick="go('${cat.id}')" aria-expanded="${exp}">
         <span class="cat-num">${ci + 1}</span>
@@ -2289,21 +2288,6 @@ function buildNav() {
       <ul class="sec-list${exp ? " show" : ""}">${secs}</ul>
     </li>`;
   }).join("");
-}
-// 隣り合う同じ group のセクションを1つのまとまりにする
-const expandedGroups = new Set();
-function groupSections(cat) {
-  const out = [];
-  cat.sections.forEach((s, si) => {
-    const last = out[out.length - 1];
-    if (s.group && last && last.group === s.group) last.items.push({ s, si });
-    else out.push({ group: s.group || null, items: [{ s, si }] });
-  });
-  return out;
-}
-function toggleGroupNav(key) {
-  if (expandedGroups.has(key)) expandedGroups.delete(key); else expandedGroups.add(key);
-  buildNav();
 }
 function toggleCatNav(id) {
   if (expandedCats.has(id)) expandedCats.delete(id); else expandedCats.add(id);
@@ -2330,7 +2314,6 @@ function route() {
   const rest = parts.slice(2).map(n => parseInt(n, 10)).filter(n => !isNaN(n));
 
   expandedCats.add(cat.id);
-  if (currentSecIdx !== null && cat.sections[currentSecIdx].group) expandedGroups.add(`${cat.id}:${cat.sections[currentSecIdx].group}`);
   if (searchQuery) { document.getElementById("searchInput").value = ""; searchQuery = ""; }
   buildNav();
   if (currentSecIdx === null) renderCategory(cat); else renderSection(cat, currentSecIdx);
@@ -2362,7 +2345,7 @@ function copyLink(sub) {
 
 function breadcrumbHtml(cat, sec) {
   const parts = [`<span>業務マニュアル</span>`];
-  if (sec) parts.push(`<button type="button" onclick="go('${cat.id}')">${cat.icon} ${cat.label}</button>`, ...(sec.group ? [`<span>${sec.group}</span>`] : []), `<span>${sec.title}</span>`);
+  if (sec) parts.push(`<button type="button" onclick="go('${cat.id}')">${cat.icon} ${cat.label}</button>`, `<span>${sec.title}</span>`);
   else parts.push(`<span>${cat.icon} ${cat.label}</span>`);
   return `<nav class="breadcrumb" aria-label="現在地">${parts.join('<span class="sep">/</span>')}</nav>`;
 }
@@ -2378,11 +2361,11 @@ function secSummary(sec) {
 
 function renderCategory(cat) {
   const area = document.getElementById("contentArea");
-  const card = (sec, i, num) => {
+  const cards = cat.sections.map((sec, i) => {
     const n = (sec.subsections && sec.subsections.length) || (sec.tasks || []).length;
     const sum = secSummary(sec);
     return `<button type="button" class="os-card" onclick="go('${cat.id}/${i}')">
-      <span class="os-card-num">${num}</span>
+      <span class="os-card-num">${pad2(i + 1)}</span>
       <span class="os-card-main">
         <span class="os-card-name" style="display:block">${sec.title}</span>
         ${sum ? `<span class="os-card-desc">${escHtml(sum)}</span>` : ""}
@@ -2390,24 +2373,11 @@ function renderCategory(cat) {
       </span>
       <span class="os-card-arrow">›</span>
     </button>`;
-  };
-  const cards = groupSections(cat).map((g, gi) => {
-    if (!g.group) return card(g.items[0].s, g.items[0].si, pad2(gi + 1));
-    return `<button type="button" class="os-card grp-card" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
-      <span class="os-card-num">${pad2(gi + 1)}</span>
-      <span class="os-card-main">
-        <span class="os-card-name" style="display:block">${g.group}</span>
-        <span class="os-card-desc">${g.items.map(x => escHtml(x.s.title)).join("・")}</span>
-        <span class="os-card-meta" style="display:block">${g.items.length}ページ（タップで開く）</span>
-      </span>
-      <span class="os-card-arrow">›</span>
-    </button>
-    <div class="os-group-items">${g.items.map((x, k) => card(x.s, x.si, `${pad2(gi + 1)}-${k + 1}`)).join("")}</div>`;
   }).join("");
   area.innerHTML = `
     <div class="page-top">${breadcrumbHtml(cat, null)}</div>
     <h2 class="page-title"><span class="pt-icon">${cat.icon}</span>${cat.label}</h2>
-    <div class="meta-actions"><button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${groupSections(cat).length} セクション</span></div>
+    <div class="meta-actions"><button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${cat.sections.length} セクション</span></div>
     ${cat.desc ? `<div class="os-overview"><div class="os-overview-label">業務概要</div>${cat.desc}</div>` : ""}
     <section class="block">
       <h3 class="block-title">セクション一覧</h3>
@@ -2449,6 +2419,8 @@ function renderSection(cat, si) {
   const area = document.getElementById("contentArea");
   const subs = sec.subsections || [];
   const kintone = !!sec.kintoneTabs;
+  // ページの中に Kintone の項目があれば、PC/モバイル切替をページ上部に出す
+  const hasKintone = (function walk(n) { return !!n.kintoneTabs || kidsOf(n).some(walk); })(sec);
   const shallow = isShallowSection(sec);
   const keyPrefix = `k_${cat.id}_${si}`;
 
@@ -2488,7 +2460,7 @@ function renderSection(cat, si) {
   area.innerHTML = `
     <div class="page-top"><button type="button" class="back-btn" onclick="goBack()"><span>←</span>戻る</button>${breadcrumbHtml(cat, sec)}</div>
     <h2 class="page-title">${sec.title}</h2>
-    <div class="meta-actions">${kintone ? kintoneTabsHtml() : ""}<button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${subs.length ? subs.length + "項目" : ""}</span></div>
+    <div class="meta-actions">${hasKintone ? kintoneTabsHtml() : ""}<button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${subs.length ? subs.length + "項目" : ""}</span></div>
     ${index}
     ${overview.trim() ? `<section class="block">${index ? `<h3 class="block-title">概要</h3>` : ""}${overview}</section>` : ""}
     ${sec.vault ? `<section class="block" id="vaultArea"><div class="vault-msg">読み込み中…</div></section>` : ""}
@@ -2497,7 +2469,7 @@ function renderSection(cat, si) {
   if (sec.vault) renderVault();
 
   // PC/モバイル切替はKintoneセクションだけで有効（選んだ状態は他のページから戻っても保持）
-  if (kintone && window._kintoneMode === "mobile") switchKintoneMode("mobile");
+  if (hasKintone && window._kintoneMode === "mobile") switchKintoneMode("mobile");
   else document.body.classList.remove("kintone-mobile-mode");
 }
 
@@ -2582,12 +2554,21 @@ const SOURCE_TO_SUB_TITLE = {
 function jumpToSubsection(sourceName) {
   const targetTitle = SOURCE_TO_SUB_TITLE[sourceName];
   if (!targetTitle) return;
-  const cat = allowedCats().find(c => c.sections.some(s => s.kintoneTabs));
-  if (!cat) return;
-  const si = cat.sections.findIndex(s => s.kintoneTabs);
-  const ui = cat.sections[si].subsections.findIndex(s => s.title === targetTitle);
-  if (ui === -1) return;
-  go(`${cat.id}/${si}/${ui}/0`, true);
+  // Kintone の項目がどこにあっても探す（セクション直下 or 項目の中）
+  const find = (n, path) => {
+    if (n.kintoneTabs) {
+      const ui = kidsOf(n).findIndex(s => s.title === targetTitle);
+      return ui === -1 ? null : path.concat(ui);
+    }
+    for (let i = 0; i < kidsOf(n).length; i++) { const r = find(kidsOf(n)[i], path.concat(i)); if (r) return r; }
+    return null;
+  };
+  for (const cat of allowedCats()) {
+    for (let si = 0; si < cat.sections.length; si++) {
+      const p = find(cat.sections[si], []);
+      if (p) { go(`${cat.id}/${si}/${p.join("/")}/0`, true); return; }
+    }
+  }
 }
 
 /* ===================== 検索 ===================== */
