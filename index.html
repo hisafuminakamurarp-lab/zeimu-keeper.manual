@@ -119,6 +119,18 @@ kbd { background: var(--os-bg); border: 1px solid var(--os-border); border-radiu
 .sec-item { width: 100%; display: block; padding: 9px 16px 9px 50px; min-height: 38px; background: none; border: none; border-left: 3px solid transparent; text-align: left; font-size: 13px; color: var(--os-text-mute); cursor: pointer; transition: all .15s; line-height: 1.5; }
 .sec-item:hover { background: var(--os-accent-soft); color: var(--os-ink); }
 .sec-item.active { background: var(--os-accent-soft-2); color: var(--os-ink); font-weight: 600; border-left-color: var(--os-accent); }
+/* セクションのまとまり（営業管理・ミーティング議事録など）：タップで中のページが開く */
+.grp-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grp-item .grp-arrow { font-size: 10px; color: var(--os-text-mute); transition: transform .2s; flex-shrink: 0; }
+.grp-item.expanded .grp-arrow { transform: rotate(90deg); }
+.grp-item.has-active { color: var(--os-ink); font-weight: 600; }
+.grp-list { list-style: none; display: none; }
+.grp-list.show { display: block; }
+.grp-list .sec-item { padding-left: 66px; font-size: 12.5px; }
+.os-group-items { grid-column: 1 / -1; display: none; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; padding: 2px 0 6px 24px; border-left: 2px solid var(--os-border); margin-left: 12px; }
+.os-group-items.show { display: grid; }
+.os-card.grp-card .os-card-arrow { transition: transform .2s; }
+.os-card.grp-card.open .os-card-arrow { transform: rotate(90deg); }
 .sidebar-overlay { display: none; position: fixed; inset: var(--os-header-h) 0 0 0; background: rgba(0,0,0,0.45); z-index: 89; }
 
 /* ===== 本文エリア（RP .content） ===== */
@@ -511,10 +523,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbo
 const data = [
   {
   id: "sales-legal", label: "営業", icon: "💼", color: "#A21034",
-  desc: "営業の業務フロー・議事録・商材・定期業務。操作手順は『営業管理』カテゴリを参照。",
+  desc: "営業の業務フロー・議事録・営業管理（Kintone／スプレッドシート）・商材・定期業務。",
   sections: [
     {
       title: "営業業務フロー",
+      group: "業務フロー",
       tasks: [],
       subsections: [
         {
@@ -563,146 +576,12 @@ const data = [
       ]
     },
     {
-      title: "定例MTG議事録",
-      tasks: [],
-      subsections: [
-        {
-          title: "2026年",
-          // 追加時は最新を一番上に
-          tasks: [
-            '<a href="https://app.notta.ai/share/b2090faa-eb24-4a76-89ab-7e7194f2f029?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/11/02 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/f84669f7-f4fa-45d7-b5bc-aca8400c89fb?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/19 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/2967d85d-d353-4517-8061-618332640238?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/78b6d0d8-ddd0-46c4-ad9f-147ba977e648?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/28 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/5640a5d5-518a-4fe3-8779-97135fae2a74?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/21 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/9fbe0ac9-d71b-41c4-a29b-26dc15dd9381?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/07 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/bf0a296d-5a4f-43e6-9e14-7605ecc6fb6f?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/31 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/39820e4d-3359-4c8a-b37e-a273af7df5dd?lang=ja-JP&t=9143b4582855daed9ddea766475c7f28" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/24 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/47f86359-452b-48d6-9cd1-61f5dd283e8d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/17 定例MTG議事録</a>',
-            '<a href="https://tldv.io/app/meetings/6a5462b0fdd45e001302122e/" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/13 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/e8580101-3b73-43aa-9491-30b8cbc9522d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/06 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/89dba68f-aa60-4ff0-9ce6-fb910dbedaf2?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/29 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/c34bb00e-99f6-4c72-9177-a973173329a7?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/22 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/dc19485a-970b-438d-852d-368d44144307?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/15 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/df57e333-59da-484c-b5f4-ffad94813656?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/08 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/040a8b64-d312-46e3-9395-cf4ff6b9cff9?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/01 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/cbe2b588-ee79-4fce-ba4a-a3a480978263?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/25 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/5425f3ad-6a78-490d-a5ec-c9f8b48e43d5?lang=ja-JP&t=1f0c019acf69a59e1f0b737f968d4767" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/18 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/4229fb12-a6ce-4416-9d18-1a0ed07b0b94?lang=ja-JP&t=a1e883b3b108d536bcc9d629bf774e0e" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/11 定例MTG議事録</a>',
-            '<a href="https://app.notta.ai/share/ec62cc48-9003-46ce-a0de-dadc9e42f393?lang=ja-JP&t=5d86246c6cf97a8afe9307fbc3b36f5b" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/04 定例MTG議事録</a>'
-          ]
-        }
-      ]
-    },
-    {
-      title: "その他MTG議事録",
-      tasks: [],
-      subsections: [
-        {
-          title: "2026年",
-          // 追加時は最新を一番上に
-          tasks: [
-            '<a href="https://app.notta.ai/share/a14c75e8-87ac-402f-9ab9-6ac8caa4cad1?lang=ja-JP&t=43cf91ab47f22277f4a560a3c92a61a8" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 AI秘書 成富さん&兵頭さん</a>',
-            '<a href="https://app.notta.ai/share/5916a6cd-0d52-44ad-ba6f-c4f743315f2c?lang=ja-JP&t=4584a1b1296431d8004b5fc0b25ba404" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/a7e43290-0d88-424d-8d89-13efe689386c?lang=ja-JP&t=713d8f60a65d96b8dbcdcb99aeb7c665" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/01ac44da-0971-44a5-9d18-7ffc3f5edebe?lang=ja-JP&t=0a8d534d816cce6f42301d4fc935d96c" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE久保さん れい＆ひろ＆ひさ</a>',
-            '<a href="https://app.notta.ai/share/1632bb1b-5227-4f9f-bb3e-41726b0c95a5?lang=ja-JP&t=eb7ecd42c13474745d208ce797958cb4" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE&展示会 れい＆ひろ＆ひさ</a>'
-          ]
-        }
-      ]
-    },
-    {
-      title: "商材マニュアル",
-      tasks: [],
-      subsections: [
-        {
-          title: "顧問契約",
-          tasks: [],
-          children: [
-            {
-          title: "顧問契約制度",
-          tasks: ["Advisory Contract Program", "国税の知恵袋を御社に！顧問料以上の価値を確約", "税務署の視点を知り尽くしたプロが御社の最強の味方に", "01 マンツーマン指導：月1回30分オンライン戦略面談", "02 いつでも質問OK：チャットで安心サポート", "03 宝の山：御社を飛躍させる有益情報", "04 選ばれし企業だけ：顧問先限定の特別な節税商品", "05 出口戦略までサポート：節税後の未来設計も万全", "料金：顧問料 66,000円〜（税込）／税抜 60,000円〜"],
-          images: ["16_advisory_contract_1.png", "17_advisory_contract_2.png"]
-        },
-            {
-          title: "税理士法人プラン",
-          tasks: [],
-          children: [
-            { title: "顧問料", tasks: ["法人 33,000円〜", "※四半期ごとに面談実施"] },
-            { title: "記帳代行", tasks: ["基本料金 22,000円（仕訳数月200まで）〜", "250仕訳まで 27,500円", "300仕訳まで 33,000円", "325仕訳まで 35,750円", "350仕訳まで 38,500円", "375仕訳まで 41,250円", "400仕訳まで 44,000円", "400仕訳超 2,750円／25仕訳"] },
-            { title: "年末調整", tasks: ["基本料金 22,000円（税込）", "対応：扶養控除申告書作成／法定調書合計表作成・提出／給与支払報告書作成・提出／源泉徴収票作成", "1名ごと 3,300円（税込）加算", "支払調書1枚につき 2,000円〜"] },
-            { title: "償却資産申告書", tasks: ["基本料 15,000円", "申告資産数5個増減するごとに 5,000円"] },
-            { title: "オプション・その他", tasks: ["書類1枚あたり基本料 10,000円＋1人につき 1,000円"] },
-            { title: "源泉税納付手続き", tasks: ["毎月 5,000円", "半年毎の特例 20,000円"] },
-            { title: "中小企業経営強化税制", tasks: ["申請代行 150,000円〜"] },
-            { title: "税務調査の立会", tasks: ["半日につき 110,000円（同行人数1名あたり）〜＋交通費", "※局やマルサは要相談"] },
-            { title: "所得税・消費税", tasks: ["所得税 申告料 15万円〜", "消費税申告 6万円〜"] }
-          ]
-        }
-          ]
-        },
-        {
-          title: "税務調査対策",
-          tasks: ["Tax Audit Support", "弊社では税務調査対策として様々なサービスを提供", "メニュー1：決算書診断（1期分30万円）否認リスクを徹底チェック", "メニュー2：実践型模擬税務調査（1日100万円〜）本番さながらの臨場感を体験", "メニュー3：税務調査完全立会（300万円）最強の用心棒、国税OBが同席", "メニュー4：安心のアフターケア（顧問契約 月額6.6万円〜・税込）継続サポート"],
-          images: ["18_tax_audit_support_1.png", "19_tax_audit_support_2.png"]
-        },
-        {
-          title: "節税",
-          tasks: [],
-          children: [
-            { title: "GPUサーバー", tasks: ["取扱会社：AI TECH SOLUTIONS社", "対象：個人・法人", "価格：1台2,750万円〜", "中小企業経営強化税制を活用（即時償却・減価償却費にて損金計上）", "3年で約120%以上のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1.5か月前まで"], image: "20_gpu_server.png" },
-            { title: "モバイルファンド", tasks: ["取扱会社：X-mobile社", "対象：法人", "価格：3,000万円〜（以降1,000万単位）", "匿名組合を使ったスキーム（匿名組合損失＝特別損失にて損金計上）", "3年で約121% or 5年で138%のリターンが見込める（勘定科目：匿名組合利益）", "取り組み期限：決算の10日前まで"], image: "21_mobile_fund.png" },
-            { title: "デジタルサイネージ", tasks: ["取扱会社：グローバルシェア社", "対象：法人", "価格：枠1,000万円〜", "広告宣伝費による節税（広告宣伝費にて損金計上）", "2年で約120%のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1日前まで"] },
-            {
-          title: "資金調達＆節税の合わせ技",
-          tasks: ["Smart Funding & Tax Saving", "ファイナンスエージェントとしてお客様と金融機関の橋渡しを行う", "節税のための資金調達（設備投資）とCF改善のための資金調達（運転資金）を支援", "国税OBとメガバンク審査部OBによる適切な資金繰り支援"],
-          images: ["22_funding_taxsaving_1.png", "23_funding_taxsaving_2.png", "24_funding_taxsaving_3.png", "25_funding_taxsaving_4.png"]
-        },
-            { title: "IOT自販機", tasks: ["取扱会社：アドインテ社", "対象：個人・法人", "価格：1台330万円〜", "中小企業経営強化税制を活用"] },
-            { title: "大型ビジョン", tasks: ["取扱会社：モバスタ社", "対象：個人・法人", "価格：1台3,000万円〜", "中小企業経営強化税制を活用"] },
-            { title: "東京タワー", tasks: ["取扱会社：REDX社", "対象：法人", "価格：1社120万円〜", "広告宣伝費による節税"] },
-            { title: "Lucky Farmer", tasks: ["取扱会社：Digital Entertainment Asset Pte.Ltd", "対象：法人", "価格：1社3,000万円〜", "繰延資産を使ったスキーム"] },
-            { title: "イベント広告", tasks: ["取扱会社：K-LEAGUE社", "対象：法人", "価格：1社1,000万円〜", "広告宣伝費による節税"] },
-            { title: "エンジェル税制", tasks: ["取扱会社：JISO社団", "対象：個人", "価格：1人最大800万円まで", "エンジェル税制を活用"] },
-            { title: "オペレーティングリース", tasks: ["（マニュアル未登録）"] },
-            { title: "広告ビジョン", tasks: ["（マニュアル未登録）"] }
-          ]
-        },
-        {
-          title: "金融",
-          tasks: [],
-          children: [
-            { title: "UTGL", tasks: ["（マニュアル未登録）"] },
-            { title: "ファミリーオフィス", tasks: ["（マニュアル未登録）"] },
-            { title: "ジンバブエ投資", tasks: ["（マニュアル未登録）"] },
-            { title: "ドバイ不動産", tasks: ["（マニュアル未登録）"] }
-          ]
-        },
-        {
-          title: "助成金",
-          tasks: [],
-          children: [
-            { title: "人材開発支援助成金", tasks: ["（マニュアル未登録）"] },
-            { title: "キャリアアップ助成金", tasks: ["（マニュアル未登録）"] }
-          ]
-        },
-        {
-          title: "創業支援",
-          tasks: [],
-          children: [
-            { title: "創業融資", tasks: ["（マニュアル未登録）"] },
-            { title: "特定創業支援", tasks: ["（マニュアル未登録）"] },
-            { title: "口座開設支援", tasks: ["（マニュアル未登録）"] }
-          ]
-        }
-      ]
-    },
-    {
       title: "新・営業業務フロー",
+      group: "業務フロー",
       images: ["img/ai-desk-overview.jpg", "img/drm-agent-overview.png"],
       tasks: [
         "<strong style=\"color:#A21034;\">【このページについて】</strong>kintoneからAIデスクへの移行に合わせた、新しい営業の流れです。いまは骨組みだけで、画面や細かい手順は順次追記します。",
-        "<strong style=\"color:#A21034;\">【切り替えまで】</strong>新規の登録は当面これまでどおり『営業管理 ＞ 営業管理（Kintone）』の手順で行ってください（kintoneの内容は毎朝5時にAIデスクへ取り込まれます）。",
+        "<strong style=\"color:#A21034;\">【切り替えまで】</strong>新規の登録は当面これまでどおり『営業 ＞ 営業管理（Kintone）』の手順で行ってください（kintoneの内容は毎朝5時にAIデスクへ取り込まれます）。",
         "<strong style=\"color:#A21034;\">【全体の流れ】</strong>MTG・議事録 → タスク化 → 台帳（リード・顧客・案件）→ 顧問先とのやりとり → 契約・請求 → 担当者・報酬",
         "<strong style=\"color:#A21034;\">【全体図】</strong>下の① AIデスク（トーク・台帳・タスク・議事録）と ② AI秘書＝DRM AGENT（LINEグループでの会話）の2枚です。クリックで拡大できます。"
       ],
@@ -826,20 +705,67 @@ const data = [
     },
     {
       title: "定期業務",
+      group: "業務フロー",
       tasks: [],
       subsections: [
         { title: "月次定期業務", tasks: ["【主な業務】", "KPI進捗確認（売上・商談数・成約率）", "案件ステータス整理（kintone更新）", "失注・停滞案件の洗い出し", "次月のアクション設計", "顧客フォロー状況の確認", "紹介・代理店経由の案件確認"] },
         { title: "年次定期業務", tasks: ["【主な業務】", "年間売上／KPI振り返り", "勝ちパターンの分析（業界・商材・経路）", "失敗パターンの分析", "営業戦略の再設計（ターゲット・導線）", "商材の見直し（売れる／売れない整理）", "代理店・アライアンスの整理", "顧客層の再定義（誰に売るか）"] }
       ]
-    }
-  ]
-  },
-  {
-  id: "sales-mgmt", label: "営業管理", icon: "📊", color: "#2563EB",
-  desc: "営業の記録・管理の操作手順。Kintone と スプレッドシート（営業・代理店管理）に分けて掲載。",
-  sections: [
+    },
+    {
+      title: "定例MTG議事録",
+      group: "MTG議事録",
+      tasks: [],
+      subsections: [
+        {
+          title: "2026年",
+          // 追加時は最新を一番上に
+          tasks: [
+            '<a href="https://app.notta.ai/share/b2090faa-eb24-4a76-89ab-7e7194f2f029?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/11/02 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/f84669f7-f4fa-45d7-b5bc-aca8400c89fb?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/19 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/2967d85d-d353-4517-8061-618332640238?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/78b6d0d8-ddd0-46c4-ad9f-147ba977e648?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/28 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/5640a5d5-518a-4fe3-8779-97135fae2a74?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/21 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/9fbe0ac9-d71b-41c4-a29b-26dc15dd9381?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/09/07 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/bf0a296d-5a4f-43e6-9e14-7605ecc6fb6f?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/31 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/39820e4d-3359-4c8a-b37e-a273af7df5dd?lang=ja-JP&t=9143b4582855daed9ddea766475c7f28" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/24 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/47f86359-452b-48d6-9cd1-61f5dd283e8d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/17 定例MTG議事録</a>',
+            '<a href="https://tldv.io/app/meetings/6a5462b0fdd45e001302122e/" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/13 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/e8580101-3b73-43aa-9491-30b8cbc9522d?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/07/06 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/89dba68f-aa60-4ff0-9ce6-fb910dbedaf2?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/29 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/c34bb00e-99f6-4c72-9177-a973173329a7?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/22 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/dc19485a-970b-438d-852d-368d44144307?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/15 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/df57e333-59da-484c-b5f4-ffad94813656?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/08 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/040a8b64-d312-46e3-9395-cf4ff6b9cff9?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/06/01 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/cbe2b588-ee79-4fce-ba4a-a3a480978263?lang=ja-JP&t=d93c5e56d06444ff149102b5a60bd6ce" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/25 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/5425f3ad-6a78-490d-a5ec-c9f8b48e43d5?lang=ja-JP&t=1f0c019acf69a59e1f0b737f968d4767" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/18 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/4229fb12-a6ce-4416-9d18-1a0ed07b0b94?lang=ja-JP&t=a1e883b3b108d536bcc9d629bf774e0e" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/11 定例MTG議事録</a>',
+            '<a href="https://app.notta.ai/share/ec62cc48-9003-46ce-a0de-dadc9e42f393?lang=ja-JP&t=5d86246c6cf97a8afe9307fbc3b36f5b" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/05/04 定例MTG議事録</a>'
+          ]
+        }
+      ]
+    },
+    {
+      title: "その他MTG議事録",
+      group: "MTG議事録",
+      tasks: [],
+      subsections: [
+        {
+          title: "2026年",
+          // 追加時は最新を一番上に
+          tasks: [
+            '<a href="https://app.notta.ai/share/a14c75e8-87ac-402f-9ab9-6ac8caa4cad1?lang=ja-JP&t=43cf91ab47f22277f4a560a3c92a61a8" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/10/05 AI秘書 成富さん&兵頭さん</a>',
+            '<a href="https://app.notta.ai/share/5916a6cd-0d52-44ad-ba6f-c4f743315f2c?lang=ja-JP&t=4584a1b1296431d8004b5fc0b25ba404" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+            '<a href="https://app.notta.ai/share/a7e43290-0d88-424d-8d89-13efe689386c?lang=ja-JP&t=713d8f60a65d96b8dbcdcb99aeb7c665" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/30 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+            '<a href="https://app.notta.ai/share/01ac44da-0971-44a5-9d18-7ffc3f5edebe?lang=ja-JP&t=0a8d534d816cce6f42301d4fc935d96c" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE久保さん れい＆ひろ＆ひさ</a>',
+            '<a href="https://app.notta.ai/share/1632bb1b-5227-4f9f-bb3e-41726b0c95a5?lang=ja-JP&t=eb7ecd42c13474745d208ce797958cb4" target="_blank" rel="noopener" style="color:#A21034;text-decoration:underline;font-weight:500;">📄 2026/08/28 公式LINE&展示会 れい＆ひろ＆ひさ</a>'
+          ]
+        }
+      ]
+    },
     {
       title: "営業管理（Kintone）",
+      group: "営業管理",
       kintoneTabs: true,
       mapImage: "kintone-eigyo-map.png",
       topImage: "img/kt_02_space_top.png",
@@ -1423,6 +1349,7 @@ const data = [
     },
     {
       title: "営業管理（スプレッドシート）",
+      group: "営業管理",
       tasks: [
         "<strong style=\"color:#A21034;\">【このページの役割】</strong>営業担当ごとの案件と、代理店の紹介実績・紹介料をまとめて管理するスプレッドシート「営業・代理店管理(3期目)」の使い方です。",
         "<strong style=\"color:#A21034;\">【開く】</strong><a href=\"https://docs.google.com/spreadsheets/d/1vP_sCuc_tH132xdTPKyDHY_BqpXVt_ggMviaOaAr6qE/edit\" target=\"_blank\" rel=\"noopener\" style=\"color:#A21034;text-decoration:underline;font-weight:500;\">📊 営業・代理店管理(3期目)を開く</a>",
@@ -1502,6 +1429,92 @@ const data = [
             "紹介件数・進行中件数・受注件数・受注金額・紹介料（発生額・支払済・未払）・次の支払期日は自動で集計",
             "【注意点】",
             "新しい代理店は「選択肢一覧」の「紹介元代理店」にも追加する（追加しないと案件のプルダウンに出てこない）"
+          ]
+        }
+      ]
+    },
+    {
+      title: "商材マニュアル",
+      tasks: [],
+      subsections: [
+        {
+          title: "顧問契約",
+          tasks: [],
+          children: [
+            {
+          title: "顧問契約制度",
+          tasks: ["Advisory Contract Program", "国税の知恵袋を御社に！顧問料以上の価値を確約", "税務署の視点を知り尽くしたプロが御社の最強の味方に", "01 マンツーマン指導：月1回30分オンライン戦略面談", "02 いつでも質問OK：チャットで安心サポート", "03 宝の山：御社を飛躍させる有益情報", "04 選ばれし企業だけ：顧問先限定の特別な節税商品", "05 出口戦略までサポート：節税後の未来設計も万全", "料金：顧問料 66,000円〜（税込）／税抜 60,000円〜"],
+          images: ["16_advisory_contract_1.png", "17_advisory_contract_2.png"]
+        },
+            {
+          title: "税理士法人プラン",
+          tasks: [],
+          children: [
+            { title: "顧問料", tasks: ["法人 33,000円〜", "※四半期ごとに面談実施"] },
+            { title: "記帳代行", tasks: ["基本料金 22,000円（仕訳数月200まで）〜", "250仕訳まで 27,500円", "300仕訳まで 33,000円", "325仕訳まで 35,750円", "350仕訳まで 38,500円", "375仕訳まで 41,250円", "400仕訳まで 44,000円", "400仕訳超 2,750円／25仕訳"] },
+            { title: "年末調整", tasks: ["基本料金 22,000円（税込）", "対応：扶養控除申告書作成／法定調書合計表作成・提出／給与支払報告書作成・提出／源泉徴収票作成", "1名ごと 3,300円（税込）加算", "支払調書1枚につき 2,000円〜"] },
+            { title: "償却資産申告書", tasks: ["基本料 15,000円", "申告資産数5個増減するごとに 5,000円"] },
+            { title: "オプション・その他", tasks: ["書類1枚あたり基本料 10,000円＋1人につき 1,000円"] },
+            { title: "源泉税納付手続き", tasks: ["毎月 5,000円", "半年毎の特例 20,000円"] },
+            { title: "中小企業経営強化税制", tasks: ["申請代行 150,000円〜"] },
+            { title: "税務調査の立会", tasks: ["半日につき 110,000円（同行人数1名あたり）〜＋交通費", "※局やマルサは要相談"] },
+            { title: "所得税・消費税", tasks: ["所得税 申告料 15万円〜", "消費税申告 6万円〜"] }
+          ]
+        }
+          ]
+        },
+        {
+          title: "税務調査対策",
+          tasks: ["Tax Audit Support", "弊社では税務調査対策として様々なサービスを提供", "メニュー1：決算書診断（1期分30万円）否認リスクを徹底チェック", "メニュー2：実践型模擬税務調査（1日100万円〜）本番さながらの臨場感を体験", "メニュー3：税務調査完全立会（300万円）最強の用心棒、国税OBが同席", "メニュー4：安心のアフターケア（顧問契約 月額6.6万円〜・税込）継続サポート"],
+          images: ["18_tax_audit_support_1.png", "19_tax_audit_support_2.png"]
+        },
+        {
+          title: "節税",
+          tasks: [],
+          children: [
+            { title: "GPUサーバー", tasks: ["取扱会社：AI TECH SOLUTIONS社", "対象：個人・法人", "価格：1台2,750万円〜", "中小企業経営強化税制を活用（即時償却・減価償却費にて損金計上）", "3年で約120%以上のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1.5か月前まで"], image: "20_gpu_server.png" },
+            { title: "モバイルファンド", tasks: ["取扱会社：X-mobile社", "対象：法人", "価格：3,000万円〜（以降1,000万単位）", "匿名組合を使ったスキーム（匿名組合損失＝特別損失にて損金計上）", "3年で約121% or 5年で138%のリターンが見込める（勘定科目：匿名組合利益）", "取り組み期限：決算の10日前まで"], image: "21_mobile_fund.png" },
+            { title: "デジタルサイネージ", tasks: ["取扱会社：グローバルシェア社", "対象：法人", "価格：枠1,000万円〜", "広告宣伝費による節税（広告宣伝費にて損金計上）", "2年で約120%のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1日前まで"] },
+            {
+          title: "資金調達＆節税の合わせ技",
+          tasks: ["Smart Funding & Tax Saving", "ファイナンスエージェントとしてお客様と金融機関の橋渡しを行う", "節税のための資金調達（設備投資）とCF改善のための資金調達（運転資金）を支援", "国税OBとメガバンク審査部OBによる適切な資金繰り支援"],
+          images: ["22_funding_taxsaving_1.png", "23_funding_taxsaving_2.png", "24_funding_taxsaving_3.png", "25_funding_taxsaving_4.png"]
+        },
+            { title: "IOT自販機", tasks: ["取扱会社：アドインテ社", "対象：個人・法人", "価格：1台330万円〜", "中小企業経営強化税制を活用"] },
+            { title: "大型ビジョン", tasks: ["取扱会社：モバスタ社", "対象：個人・法人", "価格：1台3,000万円〜", "中小企業経営強化税制を活用"] },
+            { title: "東京タワー", tasks: ["取扱会社：REDX社", "対象：法人", "価格：1社120万円〜", "広告宣伝費による節税"] },
+            { title: "Lucky Farmer", tasks: ["取扱会社：Digital Entertainment Asset Pte.Ltd", "対象：法人", "価格：1社3,000万円〜", "繰延資産を使ったスキーム"] },
+            { title: "イベント広告", tasks: ["取扱会社：K-LEAGUE社", "対象：法人", "価格：1社1,000万円〜", "広告宣伝費による節税"] },
+            { title: "エンジェル税制", tasks: ["取扱会社：JISO社団", "対象：個人", "価格：1人最大800万円まで", "エンジェル税制を活用"] },
+            { title: "オペレーティングリース", tasks: ["（マニュアル未登録）"] },
+            { title: "広告ビジョン", tasks: ["（マニュアル未登録）"] }
+          ]
+        },
+        {
+          title: "金融",
+          tasks: [],
+          children: [
+            { title: "UTGL", tasks: ["（マニュアル未登録）"] },
+            { title: "ファミリーオフィス", tasks: ["（マニュアル未登録）"] },
+            { title: "ジンバブエ投資", tasks: ["（マニュアル未登録）"] },
+            { title: "ドバイ不動産", tasks: ["（マニュアル未登録）"] }
+          ]
+        },
+        {
+          title: "助成金",
+          tasks: [],
+          children: [
+            { title: "人材開発支援助成金", tasks: ["（マニュアル未登録）"] },
+            { title: "キャリアアップ助成金", tasks: ["（マニュアル未登録）"] }
+          ]
+        },
+        {
+          title: "創業支援",
+          tasks: [],
+          children: [
+            { title: "創業融資", tasks: ["（マニュアル未登録）"] },
+            { title: "特定創業支援", tasks: ["（マニュアル未登録）"] },
+            { title: "口座開設支援", tasks: ["（マニュアル未登録）"] }
           ]
         }
       ]
@@ -2256,8 +2269,17 @@ function buildNav() {
   nav.innerHTML = cats.map((cat, ci) => {
     const isCur = !searchQuery && cat.id === currentCat.id;
     const exp = expandedCats.has(cat.id);
-    const secs = cat.sections.map((s, si) =>
-      `<li><button type="button" class="sec-item${isCur && currentSecIdx === si ? " active" : ""}" onclick="go('${cat.id}/${si}')">${s.title}</button></li>`).join("");
+    const secBtn = (s, si) => `<li><button type="button" class="sec-item${isCur && currentSecIdx === si ? " active" : ""}" onclick="go('${cat.id}/${si}')">${s.title}</button></li>`;
+    const secs = groupSections(cat).map(g => {
+      if (!g.group) return secBtn(g.items[0].s, g.items[0].si);
+      const key = `${cat.id}:${g.group}`;
+      const hasActive = isCur && g.items.some(x => x.si === currentSecIdx);
+      const open = expandedGroups.has(key);
+      return `<li>
+        <button type="button" class="sec-item grp-item${open ? " expanded" : ""}${hasActive ? " has-active" : ""}" aria-expanded="${open}" onclick="toggleGroupNav('${key}')"><span>${g.group}</span><span class="grp-arrow">▶</span></button>
+        <ul class="grp-list${open ? " show" : ""}">${g.items.map(x => secBtn(x.s, x.si)).join("")}</ul>
+      </li>`;
+    }).join("");
     return `<li>
       <button type="button" class="cat-item${isCur ? " is-current" : ""}${exp ? " expanded" : ""}" onclick="go('${cat.id}')" aria-expanded="${exp}">
         <span class="cat-num">${ci + 1}</span>
@@ -2267,6 +2289,21 @@ function buildNav() {
       <ul class="sec-list${exp ? " show" : ""}">${secs}</ul>
     </li>`;
   }).join("");
+}
+// 隣り合う同じ group のセクションを1つのまとまりにする
+const expandedGroups = new Set();
+function groupSections(cat) {
+  const out = [];
+  cat.sections.forEach((s, si) => {
+    const last = out[out.length - 1];
+    if (s.group && last && last.group === s.group) last.items.push({ s, si });
+    else out.push({ group: s.group || null, items: [{ s, si }] });
+  });
+  return out;
+}
+function toggleGroupNav(key) {
+  if (expandedGroups.has(key)) expandedGroups.delete(key); else expandedGroups.add(key);
+  buildNav();
 }
 function toggleCatNav(id) {
   if (expandedCats.has(id)) expandedCats.delete(id); else expandedCats.add(id);
@@ -2293,6 +2330,7 @@ function route() {
   const rest = parts.slice(2).map(n => parseInt(n, 10)).filter(n => !isNaN(n));
 
   expandedCats.add(cat.id);
+  if (currentSecIdx !== null && cat.sections[currentSecIdx].group) expandedGroups.add(`${cat.id}:${cat.sections[currentSecIdx].group}`);
   if (searchQuery) { document.getElementById("searchInput").value = ""; searchQuery = ""; }
   buildNav();
   if (currentSecIdx === null) renderCategory(cat); else renderSection(cat, currentSecIdx);
@@ -2324,7 +2362,7 @@ function copyLink(sub) {
 
 function breadcrumbHtml(cat, sec) {
   const parts = [`<span>業務マニュアル</span>`];
-  if (sec) parts.push(`<button type="button" onclick="go('${cat.id}')">${cat.icon} ${cat.label}</button>`, `<span>${sec.title}</span>`);
+  if (sec) parts.push(`<button type="button" onclick="go('${cat.id}')">${cat.icon} ${cat.label}</button>`, ...(sec.group ? [`<span>${sec.group}</span>`] : []), `<span>${sec.title}</span>`);
   else parts.push(`<span>${cat.icon} ${cat.label}</span>`);
   return `<nav class="breadcrumb" aria-label="現在地">${parts.join('<span class="sep">/</span>')}</nav>`;
 }
@@ -2340,11 +2378,11 @@ function secSummary(sec) {
 
 function renderCategory(cat) {
   const area = document.getElementById("contentArea");
-  const cards = cat.sections.map((sec, i) => {
+  const card = (sec, i, num) => {
     const n = (sec.subsections && sec.subsections.length) || (sec.tasks || []).length;
     const sum = secSummary(sec);
     return `<button type="button" class="os-card" onclick="go('${cat.id}/${i}')">
-      <span class="os-card-num">${pad2(i + 1)}</span>
+      <span class="os-card-num">${num}</span>
       <span class="os-card-main">
         <span class="os-card-name" style="display:block">${sec.title}</span>
         ${sum ? `<span class="os-card-desc">${escHtml(sum)}</span>` : ""}
@@ -2352,11 +2390,24 @@ function renderCategory(cat) {
       </span>
       <span class="os-card-arrow">›</span>
     </button>`;
+  };
+  const cards = groupSections(cat).map((g, gi) => {
+    if (!g.group) return card(g.items[0].s, g.items[0].si, pad2(gi + 1));
+    return `<button type="button" class="os-card grp-card" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+      <span class="os-card-num">${pad2(gi + 1)}</span>
+      <span class="os-card-main">
+        <span class="os-card-name" style="display:block">${g.group}</span>
+        <span class="os-card-desc">${g.items.map(x => escHtml(x.s.title)).join("・")}</span>
+        <span class="os-card-meta" style="display:block">${g.items.length}ページ（タップで開く）</span>
+      </span>
+      <span class="os-card-arrow">›</span>
+    </button>
+    <div class="os-group-items">${g.items.map((x, k) => card(x.s, x.si, `${pad2(gi + 1)}-${k + 1}`)).join("")}</div>`;
   }).join("");
   area.innerHTML = `
     <div class="page-top">${breadcrumbHtml(cat, null)}</div>
     <h2 class="page-title"><span class="pt-icon">${cat.icon}</span>${cat.label}</h2>
-    <div class="meta-actions"><button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${cat.sections.length} セクション</span></div>
+    <div class="meta-actions"><button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${groupSections(cat).length} セクション</span></div>
     ${cat.desc ? `<div class="os-overview"><div class="os-overview-label">業務概要</div>${cat.desc}</div>` : ""}
     <section class="block">
       <h3 class="block-title">セクション一覧</h3>
