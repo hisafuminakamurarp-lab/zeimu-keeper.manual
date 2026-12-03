@@ -187,6 +187,29 @@ kbd { background: var(--os-bg); border: 1px solid var(--os-border); border-radiu
 .today-hero-note { font-size: 11px;color: #94A3B8;margin-top: 8px;}
 .rs-row.rs-today { border-color: #F59E0B;box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.5);}
 .rs-tag-today { background: #FEF3C7;color: #B45309;}
+/* ---- RPから移植：業務の範囲・担当／ドライブ／関連業務／使うツール ---- */
+.os-overview-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 13px; color: #e3e9ef; }
+.os-overview-row strong { display: inline-block; min-width: 7.5em; color: #fff; font-weight: 700; }
+.drive-lead { color: var(--os-text-mute); font-size: 12.5px; margin: 0 0 10px; }
+.drive-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 8px; }
+.drive-item { border: 1px solid var(--os-info-line); background: var(--os-info-bg); border-radius: var(--os-radius); padding: 10px 12px; }
+.drive-item a { color: var(--os-info); font-weight: 600; text-decoration: none; word-break: break-word; }
+.drive-item a:hover { text-decoration: underline; }
+.drive-note { display: block; font-size: 12px; color: var(--os-text-mute); margin-top: 3px; }
+.meta-actions .folder-link { padding: 6px 12px; font-size: 12px; border: 1px solid var(--os-info-line); background: var(--os-info-bg); color: var(--os-info); border-radius: var(--os-radius-sm); text-decoration: none; font-weight: 600; }
+.meta-actions .folder-link:hover { border-color: var(--os-info); }
+.x-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.x-links li { font-size: 13px; color: var(--os-text-mute); line-height: 1.6; }
+.x-link { border: 1px solid var(--os-border); background: var(--os-surface); color: var(--os-ink); border-radius: var(--os-radius-sm); padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: left; }
+.x-link:hover { border-color: var(--os-accent); color: var(--os-accent); }
+.x-link .arrow-mark { color: var(--os-text-mute); font-weight: 400; margin: 0 2px; }
+.x-note { margin-left: 8px; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.tool-tags-label { font-size: 11.5px; font-weight: 700; color: var(--os-text-mute); margin-right: 2px; }
+.tool-tag { display: inline-block; font-size: 12px; line-height: 1.5; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--os-border); background: var(--os-neutral-bg); color: var(--os-text-body); text-decoration: none; }
+a.tool-tag { border-color: var(--os-info-line); background: var(--os-info-bg); color: var(--os-info); font-weight: 600; }
+a.tool-tag:hover { border-color: var(--os-info); }
+@media (max-width: 768px) { .os-overview-row strong { display: block; } .x-link { width: 100%; } .x-note { display: block; margin: 2px 0 0 2px; } }
 @media (max-width: 640px) { .rs-row { flex-wrap: wrap;} .rs-day { min-width: 0;} .rs-row > span:last-child { flex: 1 1 100% !important; } }
 .task-item b, .task-item strong { color: var(--os-ink); }
 .task-heading { font-size: var(--os-fs-h4); font-weight: 700; color: var(--os-ink); margin: 18px 0 6px; line-height: 1.5; }
@@ -512,13 +535,25 @@ const data = [
   {
   id: "sales-legal", label: "営業", icon: "💼", color: "#A21034",
   desc: "営業の業務フロー・議事録・営業管理（Kintone／スプレッドシート）・商材・定期業務。",
+  scope: "見込み客の獲得から、商談・契約・請求、担当者と報酬の登録まで。定例MTGの議事録と商材の知識もここにまとめています。",
+  owner: "営業に関わる全員",
+  drive: [
+    { title: "【税務キーパー(株)】1. 経営コンサル業務", url: "https://drive.google.com/drive/folders/17C2VUFJ7dvCEZ7Ac6iDYdbcPObcHiHZh", kind: "folder", note: "営業資料の置き場所（教育商材・議事録・勉強）" },
+    { title: "営業・代理店管理(3期目)", url: "https://docs.google.com/spreadsheets/d/1vP_sCuc_tH132xdTPKyDHY_BqpXVt_ggMviaOaAr6qE/edit", kind: "sheet", note: "営業担当ごとの案件と代理店の紹介実績（使い方は『営業管理（スプレッドシート）』）" }
+  ],
   sections: [
     {
       title: "業務フロー",
+      crossLinks: [
+        { cat: "sales-legal", path: ["MTG議事録"], note: "定例MTGの議事録" },
+        { cat: "sales-legal", path: ["営業管理"], note: "台帳・ToDoの具体的な操作手順" },
+        { cat: "tool-management", path: ["メールアドレス一覧（必読）"], note: "営業・請求書・決算書のアドレスの使い分け" }
+      ],
       tasks: [],
       subsections: [
         {
           title: "営業業務フロー",
+          tools: ["Notta", "Claude", "kintone", "Googleカレンダー", "Telegram"],
           tasks: [],
           subsections: [
             {
@@ -568,6 +603,7 @@ const data = [
         },
         {
           title: "新・営業業務フロー",
+          tools: ["AIデスク", "Googleカレンダー", "Notta"],
           images: ["img/ai-desk-overview.jpg", "img/drm-agent-overview.png"],
           tasks: [
             "<strong style=\"color:#A21034;\">【このページについて】</strong>kintoneからAIデスクへの移行に合わせた、新しい営業の流れです。いまは骨組みだけで、画面や細かい手順は順次追記します。",
@@ -723,6 +759,11 @@ const data = [
     },
     {
       title: "MTG議事録",
+      folder: "https://drive.google.com/drive/folders/1IxvCylyG-DXub3ZdQZAyGfyb_zjFOF0p",
+      tools: ["Notta"],
+      crossLinks: [
+        { cat: "sales-legal", path: ["業務フロー"], note: "議事録からタスク化までの流れ" }
+      ],
       tasks: [],
       subsections: [
         {
@@ -780,10 +821,15 @@ const data = [
     },
     {
       title: "営業管理",
+      crossLinks: [
+        { cat: "sales-legal", path: ["業務フロー"], note: "営業の全体の流れ" },
+        { cat: "compensation", path: ["月次精算フロー"], note: "請求したあとの締め・回収・支払い" }
+      ],
       tasks: [],
       subsections: [
         {
           title: "営業管理（Kintone）",
+          tools: ["kintone", "Eight", "freeeサイン"],
           kintoneTabs: true,
           mapImage: "kintone-eigyo-map.png",
           topImage: "img/kt_02_space_top.png",
@@ -1454,6 +1500,11 @@ const data = [
     },
     {
       title: "商材マニュアル",
+      folder: "https://drive.google.com/drive/folders/1owXeLdG-60gIy2Zb_L2UY2fXEQqOH03a",
+      crossLinks: [
+        { cat: "compensation", path: ["報酬計算"], note: "顧問契約・案件の報酬の分け方" },
+        { cat: "compensation", path: ["月次精算フロー", "売掛回収サイクル"], note: "GPU・Xモバイル・サイネージの入金時期" }
+      ],
       tasks: [],
       subsections: [
         {
@@ -1543,9 +1594,18 @@ const data = [
   {
   id: "compensation", label: "報酬・精算", icon: "💰", color: "#10B981",
   desc: "成果報酬・歩合の計算ルールと、月次精算（締め・立替・請求・回収・支払）の運用フロー。",
+  scope: "成果報酬・案件報酬の計算と、毎月の締め・立替経費・請求書の回収・売掛金の入金確認・支払いまで。",
+  owner: "請求書の作成と提出は各担当。依頼と回収は invoice@zeimu-keeper.co.jp で行う",
+  drive: [
+    { title: "経費精算シート", url: "https://docs.google.com/spreadsheets/d/1C407VLVbNoFWGjGW7NBIV8fPOacpKLRxFk6F1-KnF-g/edit", kind: "sheet", note: "立替経費の申請・集計" }
+  ],
   sections: [
     {
       title: "報酬計算",
+      crossLinks: [
+        { cat: "sales-legal", path: ["商材マニュアル", "顧問契約"], note: "顧問料の料金表" },
+        { cat: "compensation", path: ["月次精算フロー"], note: "報酬を支払うまでの流れ" }
+      ],
       tasks: [],
       subsections: [
         {
@@ -1560,6 +1620,11 @@ const data = [
     },
     {
       title: "月次精算フロー",
+      crossLinks: [
+        { cat: "tool-management", path: ["メールアドレス一覧（必読）"], note: "請求書は invoice@zeimu-keeper.co.jp でやり取りする" },
+        { cat: "sales-legal", path: ["商材マニュアル", "節税"], note: "GPU・モバイルファンド・サイネージの商材" },
+        { cat: "compensation", path: ["報酬計算"], note: "報酬の計算ルール" }
+      ],
       runSheet: true,
       tasks: [
         "毎月の精算業務を<b>日付順</b>に並べたものです。下の各項目（締め・立替・請求・回収・支払）の期日をまとめています。",
@@ -1590,6 +1655,7 @@ const data = [
         },
         {
           title: "請求オペレーション",
+          tools: ["freee会計"],
           tasks: [],
           subsections: [
             { title: "1. 依頼", tasks: ["請求書作成依頼を各担当へ送付", "依頼メールは <b>invoice@zeimu-keeper.co.jp</b> から送る", "金額確認・立替確認・紹介確認・不備確認を実施", "依頼期限：翌月15日"] },
@@ -1608,6 +1674,7 @@ const data = [
         },
         {
           title: "承認・支払い",
+          tools: ["freee会計"],
           tasks: [],
           subsections: [
             {
@@ -1633,9 +1700,14 @@ const data = [
   {
   id: "tool-management", label: "ツール管理", icon: "🛠️", color: "#0EA5E9",
   desc: "業務で利用するツール・SaaSと、社内メールアドレスの一覧。各ツール名・アドレスのリンクから直接アクセスできます。",
+  scope: "業務で使うツールのリンク、社内メールアドレスと使い分けのルール、ツールのアカウント・パスワード。",
+  owner: "全員（パスワードの一部は管理者のみ）",
   sections: [
     {
       title: "メールアドレス一覧（必読）",
+      crossLinks: [
+        { cat: "compensation", path: ["月次精算フロー", "請求オペレーション"], note: "請求書の依頼と回収" }
+      ],
       tasks: [
         "<b>請求書・決算書・営業の連絡は、必ず用途別アドレスを使います。</b>"
       ],
@@ -1683,6 +1755,9 @@ const data = [
     },
     {
       title: "業務ツール（必須）",
+      crossLinks: [
+        { cat: "tool-management", path: ["アカウント・パスワード一覧"], note: "各ツールのログイン情報" }
+      ],
       tasks: [],
       subsections: [
         {
@@ -2203,7 +2278,7 @@ function shotsHtml(node, keyPrefix, kintone) {
 
 // 1つの項目（節）の中身
 function nodeBody(node, keyPrefix, kintone) {
-  let h = "";
+  let h = toolTagsHtml(node.tools);
   if (node.kintoneTabs) {
     // Kintone の全体図・トップ画面の説明（セクションの中の項目として置いた場合）
     if (node.mapImage) {
@@ -2221,6 +2296,7 @@ function nodeBody(node, keyPrefix, kintone) {
   }
   h += renderSpec(node.displaySpec, "display");
   h += renderSpec(node.lookupSpec, "lookup");
+  h += driveBlockHtml(node.drive, "この項目で使うフォルダと管理表です。");
   return h;
 }
 
@@ -2370,6 +2446,77 @@ function breadcrumbHtml(cat, sec) {
   return `<nav class="breadcrumb" aria-label="現在地">${parts.join('<span class="sep">/</span>')}</nav>`;
 }
 
+/* ===================== RPから移植：ドライブ・関連業務・使うツール ===================== */
+// データに書ける項目（どれも省略可。書いていなければ何も表示しない）
+//  カテゴリ：scope（業務の範囲）／owner（担当）／drive（フォルダ・管理表）
+//  セクション：folder（ドライブのフォルダURL）／drive／crossLinks（関連する他の業務）／tools（使うツール）
+//  項目：tools／drive
+//  drive:      [{ title, url, kind: "folder" | "sheet", note }]   ※Googleドライブ・ドキュメントのURLだけ表示
+//  crossLinks: [{ cat: "カテゴリid", path: ["セクション名", "項目名"…], note }]   ※名前で探すので並べ替えても切れない
+//  tools:      ["kintone", "Notta", …]   ※『ツール管理』にリンクがあるツールは押すと開く
+const DRIVE_RE = /^https:\/\/(docs|drive)\.google\.com\//;
+const TOOL_ALIASES = { "Googleドライブ": "Google Drive", "Google カレンダー": "Googleカレンダー" };
+
+function driveBlockHtml(items, lead) {
+  const list = (items || []).filter(d => DRIVE_RE.test(d.url || ""));
+  if (!list.length) return "";
+  const rows = list.map(d => `<li class="drive-item"><a href="${escAttr(d.url)}" target="_blank" rel="noopener noreferrer">${d.kind === "folder" ? "📁" : "📊"} ${escHtml(d.title)}</a>${d.note ? `<span class="drive-note">${escHtml(d.note)}</span>` : ""}</li>`).join("");
+  return `<section class="block drive-block"><h3 class="block-title">📁 ドライブ</h3><p class="drive-lead">${lead}開けないときは管理者に共有を依頼してください。</p><ul class="drive-list">${rows}</ul></section>`;
+}
+function folderLinkHtml(url) {
+  return DRIVE_RE.test(url || "") ? `<a class="folder-link" href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">📁 ドライブのフォルダを開く</a>` : "";
+}
+
+// 関連業務の行き先を名前から探す（見つからない・見る権限がないものは出さない）
+function resolveCrossLink(link) {
+  const cat = allowedCats().find(c => c.id === link.cat);
+  if (!cat) return null;
+  const labels = [`${cat.icon} ${cat.label}`], idx = [];
+  let list = cat.sections;
+  for (const name of (link.path || [])) {
+    const i = list.findIndex(n => n.title === name);
+    if (i < 0) return null;
+    idx.push(i); labels.push(name);
+    list = kidsOf(list[i]);
+  }
+  return { hash: [cat.id, ...idx].join("/"), labels };
+}
+function crossLinksHtml(links) {
+  const rows = (links || []).map(l => {
+    const r = resolveCrossLink(l);
+    if (!r) return "";
+    const label = r.labels.map(escHtml).join(' <span class="arrow-mark">▸</span> ');
+    return `<li><button type="button" class="x-link" onclick="go('${r.hash}', true)">${label}</button>${l.note ? `<span class="x-note">${escHtml(l.note)}</span>` : ""}</li>`;
+  }).join("");
+  return rows ? `<section class="block x-links"><h3 class="block-title">🔗 関連する他の業務</h3><ul>${rows}</ul></section>` : "";
+}
+
+// 『ツール管理』に書いてあるリンク（<a … class="tool-link">ツール名</a>）から、ツール名→URL の表を作る
+let _toolUrls = null;
+function toolUrls() {
+  if (_toolUrls) return _toolUrls;
+  const map = {};
+  const walk = n => {
+    (n.tasks || []).forEach(t => {
+      if (typeof t !== "string") return;
+      t.replace(/<a [^>]*href="(https?:[^"]+)"[^>]*class="tool-link"[^>]*>([^<]+)<\/a>/g, (_, url, name) => { map[name.trim()] = url; });
+    });
+    kidsOf(n).forEach(walk);
+  };
+  const tm = data.find(c => c.id === "tool-management");
+  if (tm) tm.sections.forEach(walk);
+  return (_toolUrls = map);
+}
+function toolTagsHtml(tools) {
+  if (!tools || !tools.length) return "";
+  const urls = toolUrls();
+  const tags = tools.map(t => {
+    const url = urls[TOOL_ALIASES[t] || t];
+    return url ? `<a class="tool-tag" href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">${escHtml(t)}</a>` : `<span class="tool-tag">${escHtml(t)}</span>`;
+  }).join("");
+  return `<div class="tool-tags"><span class="tool-tags-label">使うツール</span>${tags}</div>`;
+}
+
 /* ===================== カテゴリ画面 ===================== */
 function secSummary(sec) {
   const firstTask = (sec.tasks || []).find(t => typeof t === "string" && !isPlaceholder(t));
@@ -2398,7 +2545,8 @@ function renderCategory(cat) {
     <div class="page-top">${breadcrumbHtml(cat, null)}</div>
     <h2 class="page-title"><span class="pt-icon">${cat.icon}</span>${cat.label}</h2>
     <div class="meta-actions"><button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${cat.sections.length} セクション</span></div>
-    ${cat.desc ? `<div class="os-overview"><div class="os-overview-label">業務概要</div>${cat.desc}</div>` : ""}
+    ${cat.desc ? `<div class="os-overview"><div class="os-overview-label">業務概要</div>${cat.desc}${cat.scope ? `<div class="os-overview-row"><strong>📌 業務の範囲</strong>${cat.scope}</div>` : ""}${cat.owner ? `<div class="os-overview-row"><strong>👥 担当</strong>${cat.owner}</div>` : ""}</div>` : ""}
+    ${driveBlockHtml(cat.drive, "このカテゴリで使うフォルダと管理表です。")}
     <section class="block">
       <h3 class="block-title">セクション一覧</h3>
       <div class="os-cards">${cards}</div>
@@ -2448,7 +2596,7 @@ function renderSection(cat, si) {
   if (kintone) {
     overview = kintoneTopHtml(sec);
   } else {
-    overview = (sec.runSheet ? renderTodayWidget(sec) : "") + renderTasks(sec.tasks) + shotsHtml(sec, keyPrefix, false);
+    overview = toolTagsHtml(sec.tools) + (sec.runSheet ? renderTodayWidget(sec) : "") + renderTasks(sec.tasks) + shotsHtml(sec, keyPrefix, false);
   }
   if (sec.mapImage) {
     _lbSrcs["map_" + si] = sec.mapImage;
@@ -2480,11 +2628,13 @@ function renderSection(cat, si) {
   area.innerHTML = `
     <div class="page-top"><button type="button" class="back-btn" onclick="goBack()"><span>←</span>戻る</button>${breadcrumbHtml(cat, sec)}</div>
     <h2 class="page-title">${sec.title}</h2>
-    <div class="meta-actions">${hasKintone ? kintoneTabsHtml() : ""}<button type="button" onclick="copyLink()">🔗 リンクをコピー</button><span class="meta-count">${subs.length ? subs.length + "項目" : ""}</span></div>
+    <div class="meta-actions">${hasKintone ? kintoneTabsHtml() : ""}<button type="button" onclick="copyLink()">🔗 リンクをコピー</button>${folderLinkHtml(sec.folder)}<span class="meta-count">${subs.length ? subs.length + "項目" : ""}</span></div>
     ${index}
     ${overview.trim() ? `<section class="block">${index ? `<h3 class="block-title">概要</h3>` : ""}${overview}</section>` : ""}
     ${sec.vault ? `<section class="block" id="vaultArea"><div class="vault-msg">読み込み中…</div></section>` : ""}
+    ${driveBlockHtml(sec.drive, "このセクションで使うフォルダと管理表です。")}
     ${accs}
+    ${crossLinksHtml(sec.crossLinks)}
     ${pager}`;
   if (sec.vault) renderVault();
 
@@ -2680,6 +2830,8 @@ function collectHits(node, tokens, pathLabels, pathIdx, hits, cat, sectionIndex)
     (p.items || []).forEach(it => texts.push(it));
   });
   (node.topPcTasks || []).forEach(t => texts.push(t));
+  if (node.tools && node.tools.length) texts.push("使うツール：" + node.tools.join("・"));
+  (node.drive || []).forEach(d => texts.push("ドライブ：" + d.title + (d.note ? "（" + d.note + "）" : "")));
   if (node.notice) texts.push([node.notice.title, node.notice.body, ...(node.notice.items || [])].filter(Boolean).join(" "));
   const matchedTasks = texts.filter(t => t && matchAllTokens(t, tokens));
 
