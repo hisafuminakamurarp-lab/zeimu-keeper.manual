@@ -231,6 +231,14 @@ a.tool-tag:hover { border-color: var(--os-info); }
 .vault-table th { text-align: left; background: var(--os-neutral-bg); color: var(--os-text-mute); font-weight: 600; font-size: 12px; padding: 8px 12px; border-bottom: 1px solid var(--os-border); }
 .vault-table td { padding: 10px 12px; border-bottom: 1px solid var(--os-border-soft); vertical-align: top; color: var(--os-text-body); word-break: break-all; }
 .vault-table tr:last-child td { border-bottom: none; }
+/* メールアドレス一覧：表で表示（データは文字列のまま、描画時に整形） */
+.addr-table { margin: 6px 0 4px; font-size: 14px; }
+.addr-table td { padding: 11px 14px; vertical-align: middle; }
+.addr-table tbody tr:nth-child(even) { background: #fafbfc; }
+.addr-table td.addr-name { font-weight: 700; color: var(--os-ink); white-space: nowrap; width: 1%; }
+.addr-table td a.tool-link { word-break: normal; overflow-wrap: anywhere; }
+.addr-table .addr-none { color: #b8c2cc; }
+.addr-table .addr-dom { white-space: nowrap; }
 .vault-name { font-weight: 700; color: var(--os-ink); word-break: normal; }
 .vault-use { display: block; font-size: 12px; color: var(--os-text-mute); font-weight: 400; margin-top: 2px; }
 .vault-note { display: block; font-size: 12px; color: var(--os-warn); margin-top: 4px; }
@@ -2137,6 +2145,31 @@ renderTasks = function(tasks) {
     return _renderTasksBase([t]).replace(/^<div class="task-list">|<\/div>$/g, "");
   }).join("");
   return `<div class="task-list">${items}</div>`;
+};
+
+// メールアドレスの一覧（全項目に mailto がある箇条書き）は表で表示する。データ（文字列）はそのまま
+const _renderTasksList = renderTasks;
+renderTasks = function(tasks) {
+  const isAddrList = Array.isArray(tasks) && tasks.length >= 2 && tasks.every(t => typeof t === "string" && t.includes("mailto:"));
+  if (!isAddrList) return _renderTasksList(tasks);
+  const people = tasks.some(t => t.includes("個人："));
+  const none = `<span class="addr-none">—</span>`;
+  // 狭い画面では「@」の手前で折り返す（アドレスの途中で切れないように）
+  const wrapAt = html => html.replace(/>([^<>@]+)@([^<>]+)</g, ">$1<wbr><span class=\"addr-dom\">@$2</span><");
+  const rows = tasks.map(t => {
+    let label = "", work = "", personal = "";
+    t.split(/\s*／\s*/).forEach(part => {
+      if (part.startsWith("個人：")) personal = wrapAt(part.slice(3));
+      else if (part.includes("mailto:")) work = wrapAt(part);
+      else label = part;
+    });
+    if (people) {
+      return `<tr><td class="addr-name" data-label="氏名">${label || none}</td><td data-label="社用アドレス（受信専用）">${work || none}</td><td data-label="個人アドレス">${personal || none}</td></tr>`;
+    }
+    return `<tr><td class="addr-name" data-label="用途">${label || none}</td><td data-label="アドレス">${work || none}</td></tr>`;
+  }).join("");
+  const head = people ? "<th>氏名</th><th>社用アドレス（受信専用）</th><th>個人アドレス</th>" : "<th>用途</th><th>アドレス</th>";
+  return `<table class="vault-table addr-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 };
 
 // タスク要素（文字列／カードオブジェクト）から検索用テキストを取り出す
