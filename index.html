@@ -538,7 +538,10 @@ const data = [
   scope: "見込み客の獲得から、商談・契約・請求、担当者と報酬の登録まで。定例MTGの議事録と商材の知識もここにまとめています。",
   owner: "営業に関わる全員",
   drive: [
-    { title: "営業", url: "https://drive.google.com/drive/folders/1-OBep5aASLmcCK3TJVaOtY7LcD65RvSf", kind: "folder", note: "営業の資料の置き場所（税務キーパー株式会社 ＞ 営業）" }
+    { title: "営業", url: "https://drive.google.com/drive/folders/1-OBep5aASLmcCK3TJVaOtY7LcD65RvSf", kind: "folder", note: "営業の資料の置き場所（税務キーパー株式会社 ＞ 営業）" },
+    { title: "プレゼン資料", url: "https://drive.google.com/drive/folders/1R6fC6qsMwnFPqF7RtLwiJ3xa4giHuClS", kind: "folder", note: "会社の提案資料と勉強会の資料" },
+    { title: "節税商品一覧（代理店向け）", url: "https://drive.google.com/drive/folders/1nvH70zMmzwG1fqgQBz9h9gr4YW0lBuo0", kind: "folder", note: "代理店に渡す商品の解説資料と、紹介方法のガイド" },
+    { title: "節税事業 代理店様紹介手数料表", url: "https://drive.google.com/file/d/1RMh7-_iw-rGDv4zuHNv3K01oXcNhEKm6/view", kind: "sheet", note: "代理店に払う紹介手数料の一覧" }
   ],
   sections: [
     {
@@ -766,7 +769,6 @@ const data = [
     },
     {
       title: "MTG議事録",
-      folder: "https://drive.google.com/drive/folders/1IxvCylyG-DXub3ZdQZAyGfyb_zjFOF0p",
       tools: ["Notta"],
       crossLinks: [
         { cat: "sales-legal", path: ["業務フロー"], note: "議事録からタスク化までの流れ" }
@@ -1420,6 +1422,10 @@ const data = [
         },
         {
           title: "営業管理（スプレッドシート）",
+          drive: [
+            { title: "節税商品管理シート(3期目以降)", url: "https://docs.google.com/spreadsheets/d/1oOj8Wk1tnbYP-ThXOmxQJgd_PARY-DQdEAb73a4zrzM/edit", kind: "sheet", note: "節税商品の案件ごとの進み具合" },
+            { title: "代理店明細", url: "https://drive.google.com/drive/folders/1Ys8c2Yo5YyEdySjOlS8_Qi1FbbXo7_pO", kind: "folder", note: "代理店ごとの紹介料明細" }
+          ],
           tasks: [
             "<strong style=\"color:#A21034;\">【このページの役割】</strong>営業担当ごとの案件と、代理店の紹介実績・紹介料をまとめて管理するスプレッドシート「営業・代理店管理(3期目)」の使い方です。",
             "<strong style=\"color:#A21034;\">【開く】</strong><a href=\"https://docs.google.com/spreadsheets/d/1vP_sCuc_tH132xdTPKyDHY_BqpXVt_ggMviaOaAr6qE/edit\" target=\"_blank\" rel=\"noopener\" style=\"color:#A21034;text-decoration:underline;font-weight:500;\">📊 営業・代理店管理(3期目)を開く</a>",
@@ -1507,7 +1513,7 @@ const data = [
     },
     {
       title: "商材マニュアル",
-      folder: "https://drive.google.com/drive/folders/1owXeLdG-60gIy2Zb_L2UY2fXEQqOH03a",
+      folder: "https://drive.google.com/drive/folders/12d0tGDIqNny1wEeszdbsmk1kb9Zmm1-H",
       crossLinks: [
         { cat: "compensation", path: ["報酬計算"], note: "顧問契約・案件の報酬の分け方" },
         { cat: "compensation", path: ["月次精算フロー", "売掛回収サイクル"], note: "GPU・Xモバイル・サイネージの入金時期" }
@@ -1533,7 +1539,7 @@ const data = [
             { title: "償却資産申告書", tasks: ["基本料 15,000円", "申告資産数5個増減するごとに 5,000円"] },
             { title: "オプション・その他", tasks: ["書類1枚あたり基本料 10,000円＋1人につき 1,000円"] },
             { title: "源泉税納付手続き", tasks: ["毎月 5,000円", "半年毎の特例 20,000円"] },
-            { title: "中小企業経営強化税制", tasks: ["申請代行 150,000円〜"] },
+            { title: "中小企業経営強化税制", tasks: ["申請代行 150,000円〜"], drive: [{ title: "中小企業経営強化税制", url: "https://drive.google.com/drive/folders/1vR_B79edrDla_M0Kl48ErzXYtc3lgms2", kind: "folder", note: "経営強化税制を使う商品の資料（IOT自販機など）" }] },
             { title: "税務調査の立会", tasks: ["半日につき 110,000円（同行人数1名あたり）〜＋交通費", "※局やマルサは要相談"] },
             { title: "所得税・消費税", tasks: ["所得税 申告料 15万円〜", "消費税申告 6万円〜"] }
           ]
@@ -1542,27 +1548,34 @@ const data = [
         },
         {
           title: "税務調査対策",
+          drive: [
+            { title: "税務調査事業", url: "https://drive.google.com/drive/folders/1sGYePEzOtSKEcLNQ4Kw-w5vMQnf4WYZm", kind: "folder", note: "税務調査事業の資料（税務調査診断システムなど）" }
+          ],
           tasks: ["Tax Audit Support", "弊社では税務調査対策として様々なサービスを提供", "メニュー1：決算書診断（1期分30万円）否認リスクを徹底チェック", "メニュー2：実践型模擬税務調査（1日100万円〜）本番さながらの臨場感を体験", "メニュー3：税務調査完全立会（300万円）最強の用心棒、国税OBが同席", "メニュー4：安心のアフターケア（顧問契約 月額6.6万円〜・税込）継続サポート"],
           images: ["18_tax_audit_support_1.png", "19_tax_audit_support_2.png"]
         },
         {
           title: "節税",
+          drive: [
+            { title: "節税資料", url: "https://drive.google.com/drive/folders/1suuwQekyBpkyYDfCaVC9dMxjJ3BoN9_u", kind: "folder", note: "節税商品の資料（メイン商品・サブ商品・検討中）" },
+            { title: "節税シュミレーション 中間納付込み", url: "https://docs.google.com/spreadsheets/d/12cH03pwe5A1OyL7omtQIqPxyOidVAAwwIE2XeIJzUjo/edit", kind: "sheet" }
+          ],
           tasks: [],
           children: [
-            { title: "GPUサーバー", tasks: ["取扱会社：AI TECH SOLUTIONS社", "対象：個人・法人", "価格：1台2,750万円〜", "中小企業経営強化税制を活用（即時償却・減価償却費にて損金計上）", "3年で約120%以上のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1.5か月前まで"], image: "20_gpu_server.png" },
-            { title: "モバイルファンド", tasks: ["取扱会社：X-mobile社", "対象：法人", "価格：3,000万円〜（以降1,000万単位）", "匿名組合を使ったスキーム（匿名組合損失＝特別損失にて損金計上）", "3年で約121% or 5年で138%のリターンが見込める（勘定科目：匿名組合利益）", "取り組み期限：決算の10日前まで"], image: "21_mobile_fund.png" },
-            { title: "デジタルサイネージ", tasks: ["取扱会社：グローバルシェア社", "対象：法人", "価格：枠1,000万円〜", "広告宣伝費による節税（広告宣伝費にて損金計上）", "2年で約120%のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1日前まで"] },
+            { title: "GPUサーバー", tasks: ["取扱会社：AI TECH SOLUTIONS社", "対象：個人・法人", "価格：1台2,750万円〜", "中小企業経営強化税制を活用（即時償却・減価償却費にて損金計上）", "3年で約120%以上のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1.5か月前まで"], image: "20_gpu_server.png", drive: [{ title: "GPUサーバー", url: "https://drive.google.com/drive/folders/1g729AX0WxSjQknB5S4mCEGkaIbTYhsOl", kind: "folder", note: "製品紹介資料・チラシ・説明動画" }, { title: "GPUサーバー 代理店向け解説資料", url: "https://drive.google.com/file/d/1-MEmzLEflQdXH5qSP0EGs04mvGdHtEdI/view", kind: "file" }] },
+            { title: "モバイルファンド", tasks: ["取扱会社：X-mobile社", "対象：法人", "価格：3,000万円〜（以降1,000万単位）", "匿名組合を使ったスキーム（匿名組合損失＝特別損失にて損金計上）", "3年で約121% or 5年で138%のリターンが見込める（勘定科目：匿名組合利益）", "取り組み期限：決算の10日前まで"], image: "21_mobile_fund.png", drive: [{ title: "モバイルファンド", url: "https://drive.google.com/drive/folders/1xtJXoUgLXZfydGqa6fcwS1rWOVTsR691", kind: "folder", note: "お客様用資料・申込書・匿名組合契約など" }, { title: "モバイルファンド解説資料（代理店向け）", url: "https://drive.google.com/file/d/1REKkybseLMbl802H2yBjk7KlvoWl2lWy/view", kind: "file" }] },
+            { title: "デジタルサイネージ", tasks: ["取扱会社：グローバルシェア社", "対象：法人", "価格：枠1,000万円〜", "広告宣伝費による節税（広告宣伝費にて損金計上）", "2年で約120%のリターンが見込める（勘定科目：売上高）", "取り組み期限：決算の1日前まで"], drive: [{ title: "デジタルサイネージ", url: "https://drive.google.com/drive/folders/1gA22UTq774SaMWGB8xGn3hv0aD8OR-J_", kind: "folder", note: "最新資料・事例・運用スケジュール" }, { title: "ビル広告節税プラン2026", url: "https://drive.google.com/file/d/1UIusNbFxUpT78S1wurb4ViCFPd8jdJYt/view", kind: "file" }] },
             {
           title: "資金調達＆節税の合わせ技",
           tasks: ["Smart Funding & Tax Saving", "ファイナンスエージェントとしてお客様と金融機関の橋渡しを行う", "節税のための資金調達（設備投資）とCF改善のための資金調達（運転資金）を支援", "国税OBとメガバンク審査部OBによる適切な資金繰り支援"],
           images: ["22_funding_taxsaving_1.png", "23_funding_taxsaving_2.png", "24_funding_taxsaving_3.png", "25_funding_taxsaving_4.png"]
         },
-            { title: "IOT自販機", tasks: ["取扱会社：アドインテ社", "対象：個人・法人", "価格：1台330万円〜", "中小企業経営強化税制を活用"] },
-            { title: "大型ビジョン", tasks: ["取扱会社：モバスタ社", "対象：個人・法人", "価格：1台3,000万円〜", "中小企業経営強化税制を活用"] },
+            { title: "IOT自販機", tasks: ["取扱会社：アドインテ社", "対象：個人・法人", "価格：1台330万円〜", "中小企業経営強化税制を活用"], drive: [{ title: "IOT自販機", url: "https://drive.google.com/drive/folders/1DmA-jzp0j-r-XRyhrWZC0GYwRqzQITxV", kind: "folder", note: "提案資料・運用シミュレーション・申込書と契約書のひな形" }] },
+            { title: "大型ビジョン", tasks: ["取扱会社：モバスタ社", "対象：個人・法人", "価格：1台3,000万円〜", "中小企業経営強化税制を活用"], drive: [{ title: "大型ビジョン", url: "https://drive.google.com/drive/folders/1qtHfZ-aFsMrZYvwujDn38RJZfyq27D9Z", kind: "folder", note: "提案書・設置事例・代理店契約書のサンプル" }] },
             { title: "東京タワー", tasks: ["取扱会社：REDX社", "対象：法人", "価格：1社120万円〜", "広告宣伝費による節税"] },
-            { title: "Lucky Farmer", tasks: ["取扱会社：Digital Entertainment Asset Pte.Ltd", "対象：法人", "価格：1社3,000万円〜", "繰延資産を使ったスキーム"] },
+            { title: "Lucky Farmer", tasks: ["取扱会社：Digital Entertainment Asset Pte.Ltd", "対象：法人", "価格：1社3,000万円〜", "繰延資産を使ったスキーム"], drive: [{ title: "Lucky Farmer", url: "https://drive.google.com/drive/folders/1CDD_oACWQxBcQ6_8xtV4Ma4-UKof0D6W", kind: "folder", note: "資料と契約書のひな形" }] },
             { title: "イベント広告", tasks: ["取扱会社：K-LEAGUE社", "対象：法人", "価格：1社1,000万円〜", "広告宣伝費による節税"] },
-            { title: "エンジェル税制", tasks: ["取扱会社：JISO社団", "対象：個人", "価格：1人最大800万円まで", "エンジェル税制を活用"] },
+            { title: "エンジェル税制", tasks: ["取扱会社：JISO社団", "対象：個人", "価格：1人最大800万円まで", "エンジェル税制を活用"], drive: [{ title: "エンジェル税制", url: "https://drive.google.com/drive/folders/1t-mcALEq9xWtCjgMDl0RHOJeiPt05Ak3", kind: "folder", note: "説明資料2026・投資家向け資料" }] },
             { title: "オペレーティングリース", tasks: ["（マニュアル未登録）"] },
             { title: "広告ビジョン", tasks: ["（マニュアル未登録）"] }
           ]
@@ -1571,18 +1584,22 @@ const data = [
           title: "金融",
           tasks: [],
           children: [
-            { title: "UTGL", tasks: ["（マニュアル未登録）"] },
-            { title: "ファミリーオフィス", tasks: ["（マニュアル未登録）"] },
-            { title: "ジンバブエ投資", tasks: ["（マニュアル未登録）"] },
-            { title: "ドバイ不動産", tasks: ["（マニュアル未登録）"] }
+            { title: "UTGL", tasks: ["（マニュアル未登録）"], drive: [{ title: "UTGL", url: "https://drive.google.com/drive/folders/1Szk4BAlUzhE86Gj6Y2efxkr8EPulfm2a", kind: "folder", note: "香港信託UTGLの営業資料・手数料・Q&A" }] },
+            { title: "ファミリーオフィス", tasks: ["（マニュアル未登録）"], drive: [{ title: "TOPAZ（ファミリーオフィス）", url: "https://drive.google.com/drive/folders/1h-ShaDIZ-xKOqjv9mK6FM8iJNQoEjO90", kind: "folder" }] },
+            { title: "ジンバブエ投資", tasks: ["（マニュアル未登録）"], drive: [{ title: "ジンバブエ プレゼン資料", url: "https://drive.google.com/drive/folders/1s6TgMZx2DW_p4TYCjjOtzJ-vcs5DnBFX", kind: "folder", note: "提案資料と動画" }] },
+            { title: "ドバイ不動産", tasks: ["（マニュアル未登録）"], drive: [{ title: "ドバイ不動産", url: "https://drive.google.com/file/d/18Gl6RnM49JztszbTC7hBKOr35Vx4WxKr/view", kind: "file", note: "商品の解説資料" }] }
           ]
         },
         {
           title: "助成金",
+          drive: [
+            { title: "助成金事業", url: "https://drive.google.com/drive/folders/1CopTBv5nt2HB2BcUJoRrXnuik_Z2C6PG", kind: "folder", note: "助成金の資料" },
+            { title: "顧客商談時資料（補助金）", url: "https://drive.google.com/drive/folders/10sCSK7_KUNajmbfeVEOxIdv2KfDe0KG9", kind: "folder", note: "補助金・助成金の商談で使う資料（選定フローチャートなど）" }
+          ],
           tasks: [],
           children: [
             { title: "人材開発支援助成金", tasks: ["（マニュアル未登録）"] },
-            { title: "キャリアアップ助成金", tasks: ["（マニュアル未登録）"] }
+            { title: "キャリアアップ助成金", tasks: ["（マニュアル未登録）"], drive: [{ title: "キャリアアップ助成金", url: "https://drive.google.com/file/d/1Poer1FtFao9T_aUXrv889HLZ8IcBnZR0/view", kind: "file" }] }
           ]
         },
         {
@@ -1604,7 +1621,8 @@ const data = [
   scope: "成果報酬・案件報酬の計算と、毎月の締め・立替経費・請求書の回収・売掛金の入金確認・支払いまで。",
   owner: "請求書の作成と提出は各担当。依頼と回収は invoice@zeimu-keeper.co.jp で行う",
   drive: [
-    { title: "経費精算シート", url: "https://docs.google.com/spreadsheets/d/1C407VLVbNoFWGjGW7NBIV8fPOacpKLRxFk6F1-KnF-g/edit", kind: "sheet", note: "立替経費の申請・集計" }
+    { title: "経費精算シート", url: "https://docs.google.com/spreadsheets/d/1I6a0PjV3m7RGNqHe-F0XzMfr974cVbg1SNp5NmPWKgI/edit", kind: "sheet", note: "立替経費の申請・集計" },
+    { title: "顧問管理・経費精算（2026.12〜2027.11）", url: "https://docs.google.com/spreadsheets/d/1-UGTox9-iBgBKR0NDo8ne2JCq6gJPKnQY1bBGINxfFk/edit", kind: "sheet", note: "今期の顧問先の管理と経費精算" }
   ],
   sections: [
     {
@@ -1771,6 +1789,11 @@ const data = [
     },
     {
       title: "業務ツール（必須）",
+      drive: [
+        { title: "Kintone 顧客・案件管理", url: "https://drive.google.com/drive/folders/1zMhZrTIj9LAqQ4A4bqqK0ibycs0Js0sR", kind: "folder", note: "kintoneの使い方（PDF）" },
+        { title: "Eight Team 名刺管理", url: "https://drive.google.com/drive/folders/1ZMfTMB0Ef4B4ZhiSLOqL9vFesiRqZrdg", kind: "folder", note: "Eightの使い方（PDF）" },
+        { title: "マネージボード", url: "https://drive.google.com/drive/folders/1jcVEm8M0yb6ykQ_Y_Ap_GVULHRD11rjO", kind: "folder", note: "マネージボードのマニュアルと動画" }
+      ],
       crossLinks: [
         { cat: "tool-management", path: ["アカウント・パスワード一覧"], note: "各ツールのログイン情報" }
       ],
@@ -2476,7 +2499,7 @@ const TOOL_ALIASES = { "Googleドライブ": "Google Drive", "Google カレン�
 function driveBlockHtml(items, lead) {
   const list = (items || []).filter(d => DRIVE_RE.test(d.url || ""));
   if (!list.length) return "";
-  const rows = list.map(d => `<li class="drive-item"><a href="${escAttr(d.url)}" target="_blank" rel="noopener noreferrer">${d.kind === "folder" ? "📁" : "📊"} ${escHtml(d.title)}</a>${d.note ? `<span class="drive-note">${escHtml(d.note)}</span>` : ""}</li>`).join("");
+  const rows = list.map(d => `<li class="drive-item"><a href="${escAttr(d.url)}" target="_blank" rel="noopener noreferrer">${d.kind === "folder" ? "📁" : d.kind === "file" ? "📄" : "📊"} ${escHtml(d.title)}</a>${d.note ? `<span class="drive-note">${escHtml(d.note)}</span>` : ""}</li>`).join("");
   return `<section class="block drive-block"><h3 class="block-title">📁 ドライブ</h3><p class="drive-lead">${lead}開けないときは管理者に共有を依頼してください。</p><ul class="drive-list">${rows}</ul></section>`;
 }
 function folderLinkHtml(url) {
